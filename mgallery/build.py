@@ -11,6 +11,7 @@ from i18n import LANGS, LANG_LABEL, HTML_LANG, OG_LOCALE, UI, ARTIST_T, CV_HEAD,
 HERE = os.path.dirname(os.path.abspath(__file__))
 W = json.load(open(os.path.join(HERE, 'works.json'), encoding='utf-8'))
 DIMS = json.load(open(os.path.join(HERE, 'dims.json'), encoding='utf-8'))
+PIXEL = '<!-- Meta Pixel -->\n<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version=\'2.0\';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,\'script\',\'https://connect.facebook.net/en_US/fbevents.js\');fbq(\'init\',\'1019642477266997\');fbq(\'track\',\'PageView\');</script>\n<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1019642477266997&ev=PageView&noscript=1" alt=""></noscript>\n'
 BASE = 'https://jmy0567-sketch.github.io/arthall-homepage/mgallery/'
 OFFICIAL = 'http://www.xn--ok1b63rk1c60br1eixzmoc.com/'
 # 아트시(해외 판매) 작가 페이지. 박상국·고성희는 아트시에 올라가면 주소 추가. 가격이 달러로 보여서 외국어 페이지에만 링크
@@ -165,7 +166,7 @@ def head(title, desc, page, cur='', image='img/install-room.jpg', ld=None):
 <link rel="stylesheet" href="{P()}assets/style.css?v={ver('style.css')}">
 <link rel="icon" href="{P()}../assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="{P()}../assets/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="{P()}../assets/apple-touch-icon.png">
 {f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>' if ld else ''}
-</head><body>
+{PIXEL}</head><body>
 <header class="top"><div class="wrap">
 <a class="logo" href="./"><b><strong>M</strong><i>.</i> GALLERY</b><span>{E(T('sub'))}</span></a>
 <nav class="nav" aria-label="menu">{navh}</nav>
