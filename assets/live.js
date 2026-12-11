@@ -3,8 +3,8 @@
       data-ex-start(개막) 전이면 [data-ex-state]에 data-soon 글자, 개막 뒤면 data-now 글자.
       같은 data-ex-group 안에서 보이는 것이 없으면 data-ex-fallback="그룹"이 보임. 날짜는 한국 시간.
    2) 전화(tel:)·카카오톡·네이버 톡톡·네이버 예약 누름을 네이버 애널리틱스에 남김:
-      주소 끝에 ?click=종류 를 잠깐 붙여 wcs_do()로 한 번 더 보내고 바로 원래 주소로 되돌림.
-      애널리틱스 '페이지' 보고서에서 ...?click=tel / kakao / talk / naverbooking 으로 셈. */
+      주소 끝에 ?nt_tap=종류 를 잠깐 붙여 wcs_do()로 한 번 더 보내고 바로 원래 주소로 되돌림.
+      애널리틱스 '페이지' 보고서에서 ...?nt_tap=tel / kakao / talk / naverbooking 으로 셈. */
 (function () {
   var today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
   var shown = {};
@@ -39,7 +39,7 @@
     if (!k || typeof window.wcs_do !== 'function' || !window.history || !history.replaceState) return;
     try {
       var keep = location.href;
-      var q = location.search ? location.search + '&click=' + k : '?click=' + k;
+      var q = location.search ? location.search + '&nt_tap=' + k : '?nt_tap=' + k;
       history.replaceState(history.state, '', location.pathname + q + location.hash);
       window.wcs_do();
       history.replaceState(history.state, '', keep);
