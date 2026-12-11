@@ -78,8 +78,11 @@ A = {a['id']: a for a in ARTISTS}
 # 전시: (상태, 작가 표시, 제목, 기간, 장소, 관련 작가 id들, 사진, 공식 페이지)
 EXHIBITIONS = [
   # 11/17: 2층 전시는 11/12에 끝남 → 아트시 온라인 전시(~12/31)를 '지금'으로, 2층 전시는 지난 전시로
-  ('now', '+고영환', '공존의 삶', '2026. 11. 13 – 11. 19', '2층 M갤러리 · 무료 관람 · 매일 10:00–20:00', [], 'goyh-hall-43', None),  # 11/20에 past로
+  # 12/11: 2층 지금 = 상명대 사진전 AURA(12/10~16), 예정 = 김영환 초대전(12/30~1/29), 고영환 → 지난 전시
+  ('now', '+상명대 C&K Photoacademy', 'AURA', '2026. 12. 10 – 12. 16', '2층 M갤러리 · 무료 관람 · 10:00–18:00', [], 'aura-1211', None),  # 12/17에 past로
+  ('soon', '+김영환(ZERON KIM)', '환상적 리얼리즘 展', '2026. 12. 30 – 2027. 1. 29', 'M갤러리 · 초대전', [], 'kimyh-moonjar', None),
   ('now', 'M갤러리 전속 작가', '공은지 기획전시', '~ 2026. 12. 31', '아트시 온라인 전시 · 작품 27점', ['kong'], 'install-wide', None),
+  ('past', '+고영환', '공존의 삶', '2026. 11. 13 – 11. 19', 'M갤러리', [], None, None),
   ('past', 'kong', '공은지 기획전시', '2026. 11. 6 – 11. 12', 'M갤러리', ['kong'], None, None),
   ('past', '그룹전', '다시 모이다: 네 번째 모임', '2026. 10. 1 – 10. 10', 'M갤러리', [], None, 'galleryPast'),
   ('past', 'park', '박상국 초대전', '2026. 9. 16 – 9. 28', 'M갤러리', ['park'], None, 'galleryPast'),
@@ -94,7 +97,9 @@ EXHIBITIONS = [
   ('past', 'yi', 'There', '2023', 'M갤러리 · 개인전', ['yi'], None, None),
 ]
 STRIP = ['install-room', 'install-merge3', 'install-fists', 'install-pastel']
-GUEST = {'고영환': {'ko': '고영환', 'en': 'Ko Younghwan', 'ja': 'コ・ヨンファン', 'zh': 'Ko Younghwan'}}
+GUEST = {'고영환': {'ko': '고영환', 'en': 'Ko Younghwan', 'ja': 'コ・ヨンファン', 'zh': 'Ko Younghwan'},
+         '상명대 C&K Photoacademy': {'ko': '상명대 C&K Photoacademy', 'en': 'Sangmyung Univ. C&K Photoacademy', 'ja': '祥明大学 C&K Photoacademy', 'zh': '祥明大学 C&K Photoacademy'},
+         '김영환(ZERON KIM)': {'ko': '김영환(ZERON KIM)', 'en': 'ZERON KIM', 'ja': 'ZERON KIM（キム・ヨンファン）', 'zh': 'ZERON KIM（金永焕）'}}
 
 # ---- 언어별 도우미 (build_lang에서 L을 바꾼다) ----
 L = 'ko'
@@ -110,7 +115,7 @@ def who(w):
     return ' · '.join(GUEST[p[1:]][L] if p.startswith('+') else aname(p) for p in w.split(','))
 def ex_title(t): return tr(EX_T, t)
 def ex_where(w): return tr(WHERE_T, w)
-def ex_state(s): return T('now') if s == 'now' else T('past')
+def ex_state(s): return T('now') if s == 'now' else (T('soon') if s == 'soon' else T('past'))
 
 def work(aid, n): return W[aid][n - 1]
 def label(aid, n):
@@ -234,7 +239,7 @@ OUT = HERE
 def write(name, s): open(os.path.join(OUT, name), 'w', encoding='utf-8').write(s)
 
 def index():
-    now = EXHIBITIONS[0]
+    now = next(x for x in EXHIBITIONS if x[2] == '공은지 기획전시')  # 첫 화면 큰 사진 = 아트시 온라인 전시
     ld = {"@context": "https://schema.org", "@type": "ArtGallery", "name": "신불당아트센터 M갤러리", "alternateName": "M Gallery at Shinbuldang Art Center",
           "url": BASE, "telephone": "+82-1533-8771", "isAccessibleForFree": True, "openingHours": "Mo-Su 10:00-20:00",
           "address": {"@type": "PostalAddress", "streetAddress": "불당34길 3-16 2층", "addressLocality": "천안시 서북구", "addressRegion": "충청남도", "addressCountry": "KR"},
@@ -249,7 +254,7 @@ def index():
 <div class="wrap" style="margin-top:14px"><a class="btn" href="{ARTSY_KONG_SHOW}" target="_blank" rel="noopener">{E(HERO_ONLINE[L][2])}</a></div>
 <div class="wrap">
 <section class="block"><h2>{E(T('exh'))} <a class="more" href="exhibitions.html">{E(T('more'))}</a></h2>
-<div class="ex-grid">{ex_card(EXHIBITIONS[0])}{ex_card(EXHIBITIONS[4])}</div></section>
+<div class="ex-grid">{ex_card(EXHIBITIONS[0])}{ex_card(EXHIBITIONS[1])}</div></section>
 <section class="block"><h2>{E(T('artists'))} <a class="more" href="artists.html">{E(T('more'))}</a></h2>
 <div class="names">{''.join(name_card(a) for a in ARTISTS)}</div></section>
 <section class="block"><h2>{E(T('scene'))} <a class="more" href="https://www.instagram.com/shinbuldang_artcenter/" target="_blank" rel="noopener">{E(T('insta'))}</a></h2>
@@ -348,7 +353,7 @@ GIFT_KO = '''<section class="block" id="gift"><h2>개업·이사 선물로 그�
 </ul>
 <p class="muted">걸 곳 사진 한 장, 벽 크기, 예산을 카톡으로 보내 주시면 어울리는 작품을 추려 드려요. 가격은 작품마다 달라 문의로 안내해 드려요.</p>
 </div>
-<div class="side"><p><b>직접 보고 고르기</b></p><p class="muted">2층 M갤러리는 무료로 매일 10:00–20:00 열려 있어요. 1층 멜버른커피하우스에서 커피 한 잔 하며 천천히 고르셔도 좋아요. 건물 지하주차장 무료.</p></div>
+<div class="side"><p><b>직접 보고 고르기</b></p><p class="muted">2층 M갤러리는 무료로 매일 10:00–20:00 열려 있어요. 1층 멜버른커피하우스에서 커피 한 잔 하며 천천히 고르셔도 좋아요. 건물 지하주차장 2시간 무료.</p></div>
 </div></section>'''
 
 def visit_page():
