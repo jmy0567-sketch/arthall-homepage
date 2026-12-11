@@ -102,6 +102,13 @@ p{margin:0}
 .btn-gold:hover{background:var(--gold-soft)}
 .btn-ghost{border-color:var(--line-dark);color:var(--on-stage)}
 .btn-ghost:hover{border-color:var(--gold)}
+[hidden]{display:none!important}
+.hero-quick{display:grid;gap:10px}
+.hero-quick .price{font-size:var(--s-sm);color:var(--on-stage-2)}
+.hero-quick .price b{color:var(--gold-soft);font-size:var(--s-md)}
+.hero-quick .price a{color:var(--gold-soft)}
+.hero-quick .ctas{gap:8px;margin-top:0}
+@media (max-width:760px){.hero-quick .btn{padding:11px 14px}.callbar{gap:6px;padding-inline:10px}.callbar a{padding:13px 4px;white-space:nowrap;font-size:.875rem}}
 .facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:clamp(40px,6vw,72px);border-top:1px solid var(--line-dark)}
 .fact{padding:18px 16px 0 0;display:grid;gap:2px}
 .fact b{font-family:var(--f-display);font-size:clamp(1.25rem,2.4vw,1.9rem);white-space:nowrap;font-weight:500;color:var(--gold-soft);line-height:1.1}
@@ -404,6 +411,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <!-- Meta Pixel -->
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1019642477266997');fbq('track','PageView');</script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1019642477266997&ev=PageView&noscript=1" alt=""></noscript>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "EventVenue", "name": "신불당아트센터", "url": "https://jmy0567-sketch.github.io/arthall-homepage/rental.html", "telephone": "1533-8771", "address": {"@type": "PostalAddress", "streetAddress": "불당34길 3-16", "addressLocality": "천안시 서북구", "addressRegion": "충청남도", "addressCountry": "KR"}, "maximumAttendeeCapacity": 150, "image": "https://jmy0567-sketch.github.io/arthall-homepage/assets/img/space/eventhall.jpg", "description": "천안 불당동 대관: 1층 아트홀 약 150석, 5층 이벤트홀 100석, 3층 세미나실 M1 48석·M2 40석·M3 20석·VIP 13석. 아트홀 기본 70만 원부터(4시간·부가세 별도), LED·피아노 별도."}, {"@type": "Offer", "name": "신불당아트센터 아트홀 기본 대관", "price": 700000, "priceCurrency": "KRW", "url": "https://jmy0567-sketch.github.io/arthall-homepage/rental.html", "description": "아트홀 기본 70만 원부터(4시간·부가세 별도). LED·피아노 등 장비는 별도.", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 700000, "priceCurrency": "KRW", "unitText": "4시간", "valueAddedTaxIncluded": false}, "itemOffered": {"@type": "Service", "name": "신불당아트센터 아트홀 기본 대관", "provider": {"@type": "EventVenue", "name": "신불당아트센터", "telephone": "1533-8771", "address": {"@type": "PostalAddress", "streetAddress": "불당34길 3-16", "addressLocality": "천안시 서북구", "addressRegion": "충청남도", "addressCountry": "KR"}}}}, {"@type": "Offer", "name": "신불당아트센터 3층 세미나실 대관", "price": 130000, "priceCurrency": "KRW", "url": "https://jmy0567-sketch.github.io/arthall-homepage/rental.html#fees", "description": "세미나실 2시간 130,000원부터(M3 20석 기준).", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 130000, "priceCurrency": "KRW", "unitText": "2시간"}, "itemOffered": {"@type": "Service", "name": "신불당아트센터 3층 세미나실 대관", "provider": {"@type": "EventVenue", "name": "신불당아트센터", "telephone": "1533-8771", "address": {"@type": "PostalAddress", "streetAddress": "불당34길 3-16", "addressLocality": "천안시 서북구", "addressRegion": "충청남도", "addressCountry": "KR"}}}}, {"@type": "Offer", "name": "신불당아트센터 5층 이벤트홀 대관", "price": 500000, "priceCurrency": "KRW", "url": "https://jmy0567-sketch.github.io/arthall-homepage/rental.html#fees", "description": "5층 이벤트홀 100석 2시간 500,000원.", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 500000, "priceCurrency": "KRW", "unitText": "2시간"}, "itemOffered": {"@type": "Service", "name": "신불당아트센터 5층 이벤트홀 대관", "provider": {"@type": "EventVenue", "name": "신불당아트센터", "telephone": "1533-8771", "address": {"@type": "PostalAddress", "streetAddress": "불당34길 3-16", "addressLocality": "천안시 서북구", "addressRegion": "충청남도", "addressCountry": "KR"}}}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "몇 명까지 들어갈 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "1층 아트홀 약 150석(2층 관람석 포함), 5층 이벤트홀 100석, 3층 세미나실은 M1 48석 · M2 40석 · M3 20석 · VIP 13석입니다. 인원을 알려 주시면 맞는 공간을 골라 드립니다."}}, {"@type": "Question", "name": "대관료는 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "아트홀은 4시간 700,000원, 2시간 이내 600,000원입니다. 세미나실은 2시간 130,000~200,000원, 5층 이벤트홀은 2시간 500,000원입니다. 모두 부가세 별도입니다."}}, {"@type": "Question", "name": "LED · 피아노 · 마이크도 포함인가요?", "acceptedAnswer": {"@type": "Answer", "text": "기본 대관료와 별도입니다. 400인치 LED 1회 100,000원, 그랜드 피아노 1회 50,000원, 기본 녹화 100,000원, 조명과 냉난방은 1시간 30,000원입니다(부가세 별도). 무선 마이크 4개 · 유선 6개가 있습니다. 필요한 장비만 더하시면 됩니다."}}, {"@type": "Question", "name": "회사 로고나 행사 이름을 화면에 띄울 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 무대 뒤 400인치 LED 화면에 로고 · 시상 이름 · 영상을 띄울 수 있습니다."}}, {"@type": "Question", "name": "주차는 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "건물 지하주차장(차량 20대)을 2시간 무료로 쓰실 수 있습니다. 아트홀 대관 손님께는 옆 주차빌딩 주차권 30매를 드립니다(4시간 대관은 2시간권, 2시간 이내 대관은 1시간권)."}}, {"@type": "Question", "name": "음식을 들여올 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "저녁 행사는 출장 뷔페 반입이 가능합니다. 커피 · 다과는 1층 멜버른커피하우스에서 준비해 드리며, 대관 5일 전까지 종류와 수량을 알려 주세요."}}, {"@type": "Question", "name": "어르신이나 휠체어 손님도 오기 편한가요?", "acceptedAnswer": {"@type": "Answer", "text": "아트홀이 1층이라 계단 없이 들어오실 수 있고, 다른 층은 엘리베이터로 이동합니다."}}, {"@type": "Question", "name": "몇 시부터 몇 시까지 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "공간 이용은 오전 9:30부터 오후 10:00까지입니다. 아트홀 기본 4시간은 오전 11:00~15:00, 오후 17:00~21:00이 정규 시간이고, 1시간 단위로 늘릴 수 있습니다."}}, {"@type": "Question", "name": "세금계산서나 법인카드 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 세금계산서 발행과 법인카드 결제 모두 가능합니다."}}, {"@type": "Question", "name": "미리 와서 보고 정할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 평일 오전 10시~오후 5시에 1533-8771로 전화 주시거나 네이버 예약 '아트홀 대관 방문 상담(무료)'으로 답사 시간을 잡으시면 됩니다. 순서는 문의 → 답사(선택) → 신청서 · 예약금으로 확정 → 행사입니다."}}]}]}
+</script>
 </head>
 <body>
 <header class="top">
@@ -433,9 +443,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     <div class="hero-copy">
       <p class="eyebrow">천안 불당동 · 대관 안내</p>
       <h1 id="hero-title">13명 회의부터<br><em>150명 행사까지</em>, 한 건물에서</h1>
+      <div class="hero-quick"><p class="price num"><b>아트홀 기본 70만 원부터</b> · 4시간 · 부가세 별도 · LED·피아노 별도 <a href="#fees">요금표</a></p><div class="ctas"><a class="btn btn-gold num" href="tel:15338771">☎ 1533-8771</a><a class="btn btn-ghost" href="https://m.booking.naver.com/booking/10/bizes/616679/items/8315472" target="_blank" rel="noopener">네이버 예약 · 방문 상담(무료)</a></div></div>
       <p class="hero-lead">세미나실 4곳(13~48석), 5층 이벤트홀(100석), 1층 아트홀(약 150석). 인원에 맞는 공간을 고르고, 1부·2부를 층만 바꿔 이어 갈 수 있습니다.</p>
       <div class="ctas">
-        <a class="btn btn-gold" href="#pick">몇 명이세요? 공간 고르기</a>
+        <a class="btn btn-ghost" href="#pick">몇 명이세요? 공간 고르기</a>
         <a class="btn btn-ghost" href="#contact">문의 남기기</a>
       </div>
     </div>
@@ -660,7 +671,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <details style="border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:#fff"><summary style="cursor:pointer;font-weight:600">어르신이나 휠체어 손님도 오기 편한가요?</summary><p style="margin-top:10px">아트홀이 1층이라 계단 없이 들어오실 수 있고, 다른 층은 엘리베이터로 이동합니다.</p></details>
 <details style="border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:#fff"><summary style="cursor:pointer;font-weight:600">몇 시부터 몇 시까지 쓸 수 있나요?</summary><p style="margin-top:10px">공간 이용은 오전 9:30부터 오후 10:00까지입니다. 아트홀 기본 4시간은 오전 11:00~15:00, 오후 17:00~21:00이 정규 시간이고, 1시간 단위로 늘릴 수 있습니다.</p></details>
 <details style="border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:#fff"><summary style="cursor:pointer;font-weight:600">세금계산서나 법인카드 되나요?</summary><p style="margin-top:10px">네. 세금계산서 발행과 법인카드 결제 모두 가능합니다.</p></details>
-<details style="border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:#fff"><summary style="cursor:pointer;font-weight:600">미리 와서 보고 정할 수 있나요?</summary><p style="margin-top:10px">네. 평일 오전 10시~오후 5시에 1533-8771로 전화 주시면 답사 시간을 잡아 드립니다. 순서는 문의 → 답사(선택) → 신청서 · 예약금으로 확정 → 행사입니다.</p></details>
+<details style="border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:#fff"><summary style="cursor:pointer;font-weight:600">미리 와서 보고 정할 수 있나요?</summary><p style="margin-top:10px">네. 평일 오전 10시~오후 5시에 1533-8771로 전화 주시거나 <a href="https://m.booking.naver.com/booking/10/bizes/616679/items/8315472" target="_blank" rel="noopener">네이버 예약 '아트홀 대관 방문 상담(무료)'</a>으로 답사 시간을 잡으시면 됩니다. 순서는 문의 → 답사(선택) → 신청서 · 예약금으로 확정 → 행사입니다.</p></details>
     </div>
   </div>
 </section>
@@ -676,6 +687,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
         <dt>상담 시간</dt><dd class="num">평일 오전 10:00 ~ 오후 5:00</dd>
         <dt>주소</dt><dd>충남 천안시 서북구 불당34길 3-16 신불당아트센터</dd>
         <dt>카톡</dt><dd><a href="https://pf.kakao.com/_vaDxeX/chat" target="_blank" rel="noopener">카카오톡 채널로 상담</a></dd>
+        <dt>방문 상담</dt><dd><a href="https://m.booking.naver.com/booking/10/bizes/616679/items/8315472" target="_blank" rel="noopener">네이버 예약으로 무료 방문 상담 잡기</a></dd>
       </dl>
       <p class="help">상담 시간이 아닐 때는 옆 신청서로 남겨 주세요. 다음 상담 시간에 연락드립니다.</p>
     </div>
@@ -721,7 +733,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <div class="callbar">
   <a class="btn btn-gold num" href="tel:15338771">☎ 전화</a>
   <a class="btn btn-ghost" href="https://pf.kakao.com/_vaDxeX/chat" target="_blank" rel="noopener">카톡</a>
-  <a class="btn btn-ghost" href="#contact">문의 남기기</a>
+  <a class="btn btn-ghost" href="https://m.booking.naver.com/booking/10/bizes/616679/items/8315472" target="_blank" rel="noopener">네이버 예약</a>
+  <a class="btn btn-ghost" href="#contact">문의</a>
 </div>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="크게 보기">
@@ -768,6 +781,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   });
 })();
 </script>
+<script src="assets/live.js?v=1212" defer></script>
 <script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script>
 <script type="text/javascript">if(!wcs_add) var wcs_add = {};wcs_add["wa"] = "88f1dc14c3c978";if(window.wcs){wcs_do();}</script>
 </body>

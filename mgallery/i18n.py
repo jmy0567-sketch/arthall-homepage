@@ -168,7 +168,7 @@ EX_T = {'AURA': {'en': 'AURA', 'ja': '「AURA」', 'zh': '「AURA」'}, '환상�
 }
 WHO_T = {'M갤러리 전속 작가': {'en': 'Gallery Artist', 'ja': '所属作家', 'zh': '签约艺术家'}, '그룹전': {'en': 'Group exhibition', 'ja': 'グループ展', 'zh': '群展'},
          '기획전': {'en': 'Special exhibition', 'ja': '企画展', 'zh': '策划展'}}
-WHERE_T = {'2층 M갤러리 · 무료 관람 · 10:00–18:00': {'en': '2F M Gallery · Free · 10:00–18:00', 'ja': '2階 Mギャラリー · 入場無料 · 10:00–18:00', 'zh': '2楼 M画廊 · 免费 · 10:00–18:00'}, 'M갤러리 · 초대전': {'en': 'M Gallery · invitational', 'ja': 'Mギャラリー · 招待展', 'zh': 'M画廊 · 邀请展'},
+WHERE_T = {'2층 M갤러리 · 무료 관람 · 10:00–20:00': {'en': '2F M Gallery · Free · 10:00–20:00', 'ja': '2階 Mギャラリー · 入場無料 · 10:00–20:00', 'zh': '2楼 M画廊 · 免费 · 10:00–20:00'}, '2층 M갤러리 · 석사학위 청구전': {'en': '2F M Gallery · MFA thesis exhibition', 'ja': '2階 Mギャラリー · 修士学位請求展', 'zh': '2楼 M画廊 · 硕士学位申请展'}, '2층 M갤러리 · 무료 관람 · 10:00–18:00': {'en': '2F M Gallery · Free · 10:00–18:00', 'ja': '2階 Mギャラリー · 入場無料 · 10:00–18:00', 'zh': '2楼 M画廊 · 免费 · 10:00–18:00'}, 'M갤러리 · 초대전': {'en': 'M Gallery · invitational', 'ja': 'Mギャラリー · 招待展', 'zh': 'M画廊 · 邀请展'},
            '아트시 온라인 전시 · 작품 27점': {'en': 'Online Viewing Room on Artsy · 27 works', 'ja': 'Artsyオンライン展示 · 作品27点', 'zh': 'Artsy线上展览 · 作品27件'}, 'M갤러리': {'en': 'M Gallery', 'ja': 'Mギャラリー', 'zh': 'M画廊'}, 'M갤러리 · 전속작가 2인전': {'en': 'M Gallery · two-person show', 'ja': 'Mギャラリー · 二人展', 'zh': 'M画廊 · 双人展'},
            'M갤러리 · 조각 2인전': {'en': 'M Gallery · sculpture, two-person show', 'ja': 'Mギャラリー · 彫刻二人展', 'zh': 'M画廊 · 雕塑双人展'},
            'M갤러리 특별 기획전': {'en': 'M Gallery special exhibition', 'ja': 'Mギャラリー特別企画展', 'zh': 'M画廊特别策划展'},

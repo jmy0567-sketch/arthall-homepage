@@ -76,12 +76,18 @@ ARTISTS = [
 A = {a['id']: a for a in ARTISTS}
 
 # 전시: (상태, 작가 표시, 제목, 기간, 장소, 관련 작가 id들, 사진, 공식 페이지)
+# 12/12 대표님 확정: 2층 AURA(12/10~16) → 고윤지 석사학위 청구전(12/18~28) → 김영환 초대전(1/1~1/30, 12/11 확정). 관람 10:00–20:00.
+# 날짜로 자동 전환: 빌드한 날 기준으로 글을 만들고, 페이지 안 ../assets/live.js가 매일 한국 시간으로 다시 고른다.
+#   show = 첫 화면에 나오기 시작하는 날, start = 개막(전이면 '예정'), end = 마지막 날(다음 날 지난 전시로)
+SCHEDULE = [
+  dict(who='+상명대 C&K Photoacademy', title='AURA', when='2026. 12. 10 – 12. 16', where='2층 M갤러리 · 무료 관람 · 10:00–20:00', img='aura-1211', show='2026-12-01', start='2026-12-10', end='2026-12-16'),
+  dict(who='+고윤지', title='고요하고 또 화려하게', when='2026. 12. 18 – 12. 28', where='2층 M갤러리 · 석사학위 청구전', img=None, show='2026-12-17', start='2026-12-18', end='2026-12-28'),
+  dict(who='+김영환(ZERON KIM)', title='환상적 리얼리즘 展', when='2027. 1. 1 – 1. 30', where='M갤러리 · 초대전', img='kimyh-moonjar', show='2026-12-29', start='2027-01-01', end='2027-01-30'),
+]
+import datetime as _dt
+TODAY = (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(hours=9)).strftime('%Y-%m-%d')
+def _next_day(d): return (_dt.date.fromisoformat(d) + _dt.timedelta(days=1)).isoformat()
 EXHIBITIONS = [
-  # 11/17: 2층 전시는 11/12에 끝남 → 아트시 온라인 전시(~12/31)를 '지금'으로, 2층 전시는 지난 전시로
-  # 12/11: 2층 지금 = 상명대 사진전 AURA(12/10~16), 예정 = 김영환 초대전(1/1~1/30, 12/11 대표님 확정 — 보도자료 12/30~1/29와 다름), 고영환 → 지난 전시
-  ('now', '+상명대 C&K Photoacademy', 'AURA', '2026. 12. 10 – 12. 16', '2층 M갤러리 · 무료 관람 · 10:00–18:00', [], 'aura-1211', None),  # 12/17에 past로
-  ('soon', '+김영환(ZERON KIM)', '환상적 리얼리즘 展', '2027. 1. 1 – 1. 30', 'M갤러리 · 초대전', [], 'kimyh-moonjar', None),
-  ('now', 'M갤러리 전속 작가', '공은지 기획전시', '~ 2026. 12. 31', '아트시 온라인 전시 · 작품 27점', ['kong'], 'install-wide', None),
   ('past', '+고영환', '공존의 삶', '2026. 11. 13 – 11. 19', 'M갤러리', [], None, None),
   ('past', 'kong', '공은지 기획전시', '2026. 11. 6 – 11. 12', 'M갤러리', ['kong'], None, None),
   ('past', '그룹전', '다시 모이다: 네 번째 모임', '2026. 10. 1 – 10. 10', 'M갤러리', [], None, 'galleryPast'),
@@ -99,6 +105,7 @@ EXHIBITIONS = [
 STRIP = ['install-room', 'install-merge3', 'install-fists', 'install-pastel']
 GUEST = {'고영환': {'ko': '고영환', 'en': 'Ko Younghwan', 'ja': 'コ・ヨンファン', 'zh': 'Ko Younghwan'},
          '상명대 C&K Photoacademy': {'ko': '상명대 C&K Photoacademy', 'en': 'Sangmyung Univ. C&K Photoacademy', 'ja': '祥明大学 C&K Photoacademy', 'zh': '祥明大学 C&K Photoacademy'},
+         '고윤지': {'ko': '고윤지', 'en': '고윤지 (Ko Yunji)', 'ja': '고윤지', 'zh': '고윤지'},
          '김영환(ZERON KIM)': {'ko': '김영환(ZERON KIM)', 'en': 'ZERON KIM', 'ja': 'ZERON KIM（キム・ヨンファン）', 'zh': 'ZERON KIM（金永焕）'}}
 
 # ---- 언어별 도우미 (build_lang에서 L을 바꾼다) ----
@@ -189,6 +196,7 @@ def foot():
 </div></footer>
 <nav class="bar" aria-label="quick"><button class="main" type="button" data-ask="">{E(b[0])}</button><a href="tel:15338771">{E(b[1])}</a><a href="{NAVER_MAP}" target="_blank" rel="noopener">{E(b[2])}</a></nav>
 <script src="{P()}assets/site.js?v={ver('site.js')}" defer></script>
+<script src="{P()}../assets/live.js?v=1212" defer></script>
 <script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script>
 <script type="text/javascript">if(!wcs_add) var wcs_add = {{}};wcs_add["wa"] = "88f1dc14c3c978";if(window.wcs){{wcs_do();}}</script>
 </body></html>
@@ -209,6 +217,23 @@ def ex_card(x):
         ext = '' if href.endswith('.html') else ' target="_blank" rel="noopener"'
         return f'<a class="ex-card" href="{href}"{ext}>{inner}</a>'
     return f'<div class="ex-card">{inner}</div>'
+
+def sched_card(x, show='2000-01-01'):
+    on = show <= TODAY <= x['end']
+    st = T('soon') if TODAY < x['start'] else T('now')
+    ph = (f'<div class="ph"><img src="{P()}img/{x["img"]}.jpg" alt="{E(ex_title(x["title"]))}" loading="lazy"></div>' if x['img']
+          else f'<div class="ph empty">{E(ex_title(x["title"]))}</div>')
+    return (f'<div class="ex-card" data-ex-show="{show}" data-ex-start="{x["start"]}" data-ex-end="{x["end"]}"' + ('' if on else ' hidden') + '>'
+            f'{ph}<div class="ex-meta"><span class="st" data-ex-state data-now="{E(T("now"))}" data-soon="{E(T("soon"))}">{E(st)}</span><span class="ar">{E(who(x["who"]))}</span>'
+            f'<span class="ti">{E(ex_title(x["title"]))}</span><span class="dt">{E(x["when"])}<br>{E(ex_where(x["where"]))}</span></div></div>')
+
+def sched_hero(x):
+    on = x['show'] <= TODAY <= x['end']
+    st = T('soon') if TODAY < x['start'] else T('now')
+    pic = (f'<picture><img src="{P()}img/{x["img"]}.jpg" alt="{E(ex_title(x["title"]))}"></picture>' if x['img'] else '')
+    return (f'<a class="hero{"" if x["img"] else " noimg"}" href="exhibitions.html" data-ex-group="hero" data-ex-show="{x["show"]}" data-ex-start="{x["start"]}" data-ex-end="{x["end"]}"' + ('' if on else ' hidden') + '>'
+            f'{pic}<div class="over"><div class="wrap"><span class="state" data-ex-state data-now="{E(T("now"))}" data-soon="{E(T("soon"))}">{E(st)}</span>'
+            f'<h1>{E(ex_title(x["title"]))}</h1><span class="when">{E(who(x["who"]))} · {E(x["when"])} · {E(ex_where(x["where"]))}</span></div></div></a>')
 
 def name_card(a):
     if a['rep']:
@@ -239,22 +264,20 @@ OUT = HERE
 def write(name, s): open(os.path.join(OUT, name), 'w', encoding='utf-8').write(s)
 
 def index():
-    now = next(x for x in EXHIBITIONS if x[2] == '공은지 기획전시')  # 첫 화면 큰 사진 = 아트시 온라인 전시
     ld = {"@context": "https://schema.org", "@type": "ArtGallery", "name": "신불당아트센터 M갤러리", "alternateName": "M Gallery at Shinbuldang Art Center",
-          "url": BASE, "telephone": "+82-1533-8771", "isAccessibleForFree": True, "openingHours": "Mo-Su 10:00-20:00",
+          "url": BASE, "telephone": "1533-8771", "isAccessibleForFree": True, "openingHours": "Mo-Su 10:00-20:00",
           "address": {"@type": "PostalAddress", "streetAddress": "불당34길 3-16 2층", "addressLocality": "천안시 서북구", "addressRegion": "충청남도", "addressCountry": "KR"},
-          "sameAs": [KAKAO, "https://www.instagram.com/shinbuldang_artcenter/", ARTSY_GAL]}
+          "sameAs": [KAKAO, "https://www.instagram.com/shinbuldang_artcenter/", ARTSY_GAL],
+          "event": [{"@type": "ExhibitionEvent", "name": f"{who(x['who'])} 「{x['title']}」", "startDate": x['start'], "endDate": x['end'],
+                     "eventStatus": "https://schema.org/EventScheduled", "location": {"@type": "ArtGallery", "name": "신불당아트센터 M갤러리", "address": "충청남도 천안시 서북구 불당34길 3-16 2층"}}
+                    for x in SCHEDULE if x['end'] >= TODAY]}
     s = head(T('t_home'), T('d_home'), '', ld=ld)
-    date = now[3].rstrip(' ~')
-    when = date if '–' in date else (f"From {date}" if L == 'en' else f"{date}{T('from_')}")
-    hero_t = '공은지 <em>기획전시</em>' if L == 'ko' else E(ex_title(now[2]))
-    s += f'''<a class="hero" href="kong.html">
-<picture><source media="(max-width:700px)" srcset="{P()}img/install-hands.jpg"><img src="{P()}img/install-room.jpg" alt="{E(ex_title(now[2]))}"></picture>
-<div class="over"><div class="wrap"><span class="state">{E(HERO_ONLINE[L][0])}</span><h1>{hero_t}</h1><span class="when">{E(HERO_ONLINE[L][1])}</span></div></div></a>
-<div class="wrap" style="margin-top:14px"><a class="btn" href="{ARTSY_KONG_SHOW}" target="_blank" rel="noopener">{E(HERO_ONLINE[L][2])}</a></div>
-<div class="wrap">
+    any_on = any(x['show'] <= TODAY <= x['end'] for x in SCHEDULE)
+    s += ''.join(sched_hero(x) for x in SCHEDULE)
+    s += (f'<a class="hero noimg" href="exhibitions.html" data-ex-fallback="hero"' + (' hidden' if any_on else '') + f'><div class="over"><div class="wrap"><span class="state">M GALLERY</span><h1>{E(T("t_exh"))}</h1><span class="when">{E(T("hours_v"))}</span></div></div></a>')
+    s += f'''<div class="wrap">
 <section class="block"><h2>{E(T('exh'))} <a class="more" href="exhibitions.html">{E(T('more'))}</a></h2>
-<div class="ex-grid">{ex_card(EXHIBITIONS[0])}{ex_card(EXHIBITIONS[1])}</div></section>
+<div class="ex-grid">{''.join(sched_card(x) for x in SCHEDULE)}</div></section>
 <section class="block"><h2>{E(T('artists'))} <a class="more" href="artists.html">{E(T('more'))}</a></h2>
 <div class="names">{''.join(name_card(a) for a in ARTISTS)}</div></section>
 <section class="block"><h2>{E(T('scene'))} <a class="more" href="https://www.instagram.com/shinbuldang_artcenter/" target="_blank" rel="noopener">{E(T('insta'))}</a></h2>
@@ -277,10 +300,11 @@ def exhibitions_pages():
                 f'<a href="exhibitions-past.html"' + (' aria-current="page"' if c == 2 else '') + f'>{E(T("tab_past"))}</a></nav>')
     s = head(f"{T('t_exh')} | {T('t_suffix')}", T('d_exh'), 'exhibitions.html', cur='exhibitions.html')
     s += f'<div class="wrap a-head"><h1>{E(T('t_exh'))}</h1></div>'
-    s += f'<div class="wrap">{tabs(1)}<div class="ex-grid">{"".join(ex_card(x) for x in cur)}</div></div>'
+    s += f'<div class="wrap">{tabs(1)}<div class="ex-grid">{"".join(sched_card(x) for x in SCHEDULE)}{"".join(ex_card(x) for x in cur)}</div></div>'
     write('exhibitions.html', s + foot())
     s = head(f"{T('t_past')} | {T('t_suffix')}", T('d_past'), 'exhibitions-past.html', cur='exhibitions.html')
-    rows = ''.join(f'<li><time>{E(x[3])}</time><span>' + (f'<a href="{OFFICIAL}{x[7]}" target="_blank" rel="noopener">' if x[7] else '') + f'{E(who(x[1]))} · {E(ex_title(x[2]))}' + ('</a>' if x[7] else '') + f' <span class="faint">{E(ex_where(x[4]))}</span></span></li>' for x in past)
+    srows = ''.join(f'<li data-ex-show="{_next_day(x["end"])}" data-ex-end="9999-12-31"' + ('' if TODAY > x['end'] else ' hidden') + f'><time>{E(x["when"])}</time><span>{E(who(x["who"]))} · {E(ex_title(x["title"]))} <span class="faint">{E(ex_where(x["where"]))}</span></span></li>' for x in reversed(SCHEDULE))
+    rows = srows + ''.join(f'<li><time>{E(x[3])}</time><span>' + (f'<a href="{OFFICIAL}{x[7]}" target="_blank" rel="noopener">' if x[7] else '') + f'{E(who(x[1]))} · {E(ex_title(x[2]))}' + ('</a>' if x[7] else '') + f' <span class="faint">{E(ex_where(x[4]))}</span></span></li>' for x in past)
     s += f'<div class="wrap a-head"><h1>{E(T('t_past'))}</h1></div>'
     s += f'<div class="wrap">{tabs(2)}<ul class="list">{rows}</ul><p class="faint" style="margin-top:14px"><a href="{OFFICIAL}galleryPast" target="_blank" rel="noopener">{E(T("all_past"))}</a></p></div>'
     write('exhibitions-past.html', s + foot())

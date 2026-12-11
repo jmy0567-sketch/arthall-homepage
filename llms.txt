@@ -1,0 +1,41 @@
+# 신불당아트센터 (Shinbuldang Art Center)
+
+> 충남 천안시 서북구 불당동의 복합문화공간. 한 건물에 1층 아트홀(약 150석)과 멜버른커피하우스, 2층 M갤러리, 3층 세미나실(M스테이션), 5층 이벤트홀이 있습니다. 공연·강연·학원 발표회·기업 행사·송년회·신년회 대관을 받습니다. 2026년 12월 12일 기준 정보입니다.
+
+## 기본 정보
+- 주소: 충청남도 천안시 서북구 불당34길 3-16 신불당아트센터
+- 대표 전화: 1533-8771 (대관 상담 평일 10:00~17:00)
+- 카카오톡 채널: https://pf.kakao.com/_vaDxeX
+- 네이버 예약 '아트홀 대관 방문 상담(무료)': https://m.booking.naver.com/booking/10/bizes/616679/items/8315472
+- 주차: 건물 지하주차장 2시간 무료, 만차 시 옆 주차빌딩(지문사). 아트홀 대관 손님께는 주차빌딩 주차권 30매(4시간 대관 2시간권, 2시간 이내 대관 1시간권)
+- 공간 이용 시간: 오전 9:30~오후 10:00
+- 1층 멜버른커피하우스: 매일 09:00~22:00 (2019년 개업)
+- 2층 M갤러리: 매일 10:00~20:00, 무료 관람
+
+## 대관 요금 (부가세 별도)
+- 1층 아트홀(약 150석, 2층 관람석 포함, 그랜드 피아노·400인치 LED·샹들리에): 기본 70만 원부터(4시간). 2시간 이내 60만 원.
+- 장비는 별도: 400인치 LED 1회 10만 원, 그랜드 피아노 1회 5만 원, 기본 녹화 10만 원, 조명·냉난방 1시간 3만 원.
+- 3층 세미나실(기본 2시간): M1 48석 20만 원, M2 40석 17만 원, M3 20석 13만 원, VIP 13석 20만 원.
+- 5층 이벤트홀(100석): 2시간 50만 원.
+- 세금계산서 발행, 법인카드 결제 가능.
+
+## M갤러리 전시 (2층)
+- 상명대 C&K Photoacademy 사진전 「AURA」: 2026.12.10~12.16
+- 고윤지 석사학위 청구전 「고요하고 또 화려하게」: 2026.12.18~12.28
+- 김영환(ZERON KIM) 초대전 「환상적 리얼리즘 展」: 2027.1.1~1.30
+
+## 12월 공연 (1층 아트홀, 무료, 예약 필수)
+- 2026.12.17(목) 19:30 비엔나 첼로 앙상블: https://m.booking.naver.com/booking/10/bizes/616679/items/8315524
+- 2026.12.27(일) 19:30 커피 콘서트: https://m.booking.naver.com/booking/10/bizes/616679/items/8315533
+
+## 페이지
+- [아트홀 홈](https://jmy0567-sketch.github.io/arthall-homepage/): 공연·공간·대관 요금·오시는 길
+- [대관 안내](https://jmy0567-sketch.github.io/arthall-homepage/rental.html): 13명 회의부터 150명 행사까지, 공간 고르기·요금·대관 사례·자주 묻는 질문
+- [송년회·신년회 대관](https://jmy0567-sketch.github.io/arthall-homepage/yearend.html)
+- [세미나실·이벤트홀](https://jmy0567-sketch.github.io/arthall-homepage/seminar.html)
+- [학원 발표회](https://jmy0567-sketch.github.io/arthall-homepage/recital.html)
+- [돌잔치·가족 행사](https://jmy0567-sketch.github.io/arthall-homepage/family.html)
+- [멜버른커피하우스](https://jmy0567-sketch.github.io/arthall-homepage/cafe.html)
+- [천안 데이트 코스](https://jmy0567-sketch.github.io/arthall-homepage/date.html)
+- [M갤러리](https://jmy0567-sketch.github.io/arthall-homepage/mgallery/): 전속 작가·전시·작품 구입 상담 (한국어·English·日本語·中文)
+- [대관 안내서 PDF](https://jmy0567-sketch.github.io/arthall-homepage/assets/arthall-guide.pdf)
