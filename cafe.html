@@ -267,6 +267,8 @@ section{padding-block:clamp(64px,9vw,120px)}
 .news{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .news li{padding:22px 18px;background:#fff;border:1px solid var(--line-light);border-radius:8px;display:grid;gap:6px;align-content:start}
 .news .d{font-size:var(--s-xs);letter-spacing:.08em;font-weight:600;color:var(--oxblood)}
+.news li{overflow:hidden}
+.news li img{display:block;width:calc(100% + 36px);max-width:none;height:auto;margin:-22px -18px 8px;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
 .news b{font-family:var(--f-display);font-weight:500;font-size:var(--s-lg)}
 .news span{color:var(--ink-2);font-size:var(--s-sm)}
 .letter{margin-top:28px;padding:26px 22px;border-radius:8px;background:var(--stage);color:var(--on-stage);display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between}
@@ -274,6 +276,8 @@ section{padding-block:clamp(64px,9vw,120px)}
 .letter b{display:block;font-family:var(--f-display);font-weight:500;font-size:var(--s-lg);color:var(--gold-soft);margin-bottom:4px}
 .steps li::before{content:counter(s);font-family:var(--f-display);font-weight:700;font-size:var(--s-xl);color:var(--oxblood);line-height:1}
 .steps b{font-weight:600}
+.steps li img{order:-1;display:block;width:calc(100% + 36px);max-width:none;height:auto;margin:-22px -18px 6px;aspect-ratio:4/3;object-fit:cover;border-radius:8px 8px 0 0}
+.steps li{overflow:hidden}
 .steps span{font-size:var(--s-sm);color:var(--ink-2)}
 @media (max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.steps{grid-template-columns:1fr}}
@@ -343,7 +347,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 .rooms b{display:block;font-size:var(--s-lg);color:var(--gold-soft)}
 @media (max-width:760px){.rooms{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pics2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
-.pics2 img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+.pics2 img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
 @media (max-width:560px){.pics2{grid-template-columns:1fr}}
 </style>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -407,10 +411,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
       <p>멜버른커피하우스는 신불당아트센터 1층 아트홀과 한 공간입니다. 공연장과 카페를 합쳐 1층 약 100평. 평소에는 무대와 벽에 걸린 대형 회화를 보며 쉬는 카페이고, 공연이 있는 날에는 같은 자리에서 음악이 흐릅니다.</p>
     </div>
     <ol class="steps">
-      <li><b>크리스털 샹들리에</b><span>높은 천장에 걸린 대형 샹들리에 아래 자리</span></li>
-      <li><b>붉은 벽 정면 무대</b><span>그랜드 피아노와 400인치 LED가 있는 무대</span></li>
-      <li><b>대형 회화</b><span>홀 벽에 걸린 그림과 함께하는 커피 한 잔</span></li>
-      <li><b>공연 있는 날</b><span>저녁 공연까지 (공연마다 예약 확인)</span></li>
+      <li><img src="assets/img/hall-chandelier-1122.jpg" width="900" height="1600" alt="높은 천장에 걸린 크리스털 샹들리에와 카페 자리" loading="lazy"><b>크리스털 샹들리에</b><span>높은 천장에 걸린 대형 샹들리에 아래 자리</span></li>
+      <li><img src="assets/img/stage-piano.jpg" width="1600" height="1200" alt="붉은 벽 앞 그랜드 피아노가 놓인 정면 무대" loading="lazy"><b>붉은 벽 정면 무대</b><span>그랜드 피아노와 400인치 LED가 있는 무대</span></li>
+      <li><img src="assets/img/cafe-art-wall.jpg" width="1080" height="810" alt="대형 회화가 걸린 멜버른커피하우스 내부와 체크무늬 바닥" loading="lazy"><b>대형 회화</b><span>홀 벽에 걸린 그림과 함께하는 커피 한 잔</span></li>
+      <li><img src="assets/img/opera1112-th-2.jpg" width="1600" height="1200" alt="공연 날 저녁, 카페 자리까지 관객이 앉은 1층 아트홀" loading="lazy"><b>공연 있는 날</b><span>저녁 공연까지 (공연마다 예약 확인)</span></li>
     </ol>
   </div>
 </section>
@@ -431,7 +435,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     </ul>
     <div class="pics2">
       <img src="assets/img/cafe-window-seats.jpg" alt="멜버른커피하우스 아치형 창가 좌석" loading="lazy">
-      <img src="assets/img/cafe-art-wall.jpg" alt="대형 회화가 걸린 멜버른커피하우스 내부와 체크무늬 바닥" loading="lazy">
+      <img src="assets/img/bakery-case-1122.jpg" width="900" height="1600" alt="매일 구운 빵이 놓인 멜버른커피하우스 베이커리 진열장" loading="lazy">
     </div>
     <p class="services-note">인스타그램 @shinbuldang_artcenter 팔로우 화면을 보여 주시면 음료 10% 할인 · 공연 당일 관람객은 음료 50% 할인 (함께 쓸 수 없어요)</p>
   </div>
@@ -465,10 +469,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
       <p>카페와 한 공간인 1층 아트홀에서 열리는 공연입니다. 전화로 예약해 주세요.</p>
     </div>
     <ul class="news num">
-      <li><span class="d">12. 17. (목) 19:30 · 1층 아트홀</span><b>비엔나 첼로 앙상블</b><span>무료 · 예약 필수 1533-8771 · <a href="https://m.booking.naver.com/booking/10/bizes/616679/items/8315524" target="_blank" rel="noopener">네이버 예약</a></span></li>
-      <li><span class="d">12. 27. (일) 19:30 · 1층 아트홀</span><b>커피 콘서트</b><span>무료 · 예약 필수 1533-8771 · <a href="https://m.booking.naver.com/booking/10/bizes/616679/items/8315533" target="_blank" rel="noopener">네이버 예약</a></span></li>
-      <li><span class="d">12. 30. (수) 19:00 · 1층 아트홀</span><b>LOVEHOLYCS 〈Slow Letter: 나에게 쓰는 편지〉</b><span>피아니스트 박지원·홍경아·조원희 · 전석 1만 원 · 예약 1533-8771</span></li>
-      <li><span class="d">매일 10:00~18:00 · 2층</span><b>신불당아트센터 M갤러리</b><span>지금 열리는 전시는 <a href="mgallery/exhibitions.html">여기서 보기 →</a></span></li>
+      <li><img src="assets/img/card12-vienna-1930.jpg" width="1080" height="1350" alt="12월 17일 비엔나 첼로 앙상블 안내. 1층 아트홀 무대" loading="lazy"><span class="d">12. 17. (목) 19:30 · 1층 아트홀</span><b>비엔나 첼로 앙상블</b><span>무료 · 예약 필수 1533-8771 · <a href="https://m.booking.naver.com/booking/10/bizes/616679/items/8315524" target="_blank" rel="noopener">네이버 예약</a></span></li>
+      <li><img src="assets/img/hall-wide.jpg" width="1600" height="1200" alt="커피 콘서트가 열리는 1층 아트홀과 샹들리에" loading="lazy"><span class="d">12. 27. (일) 19:30 · 1층 아트홀</span><b>커피 콘서트</b><span>무료 · 예약 필수 1533-8771 · <a href="https://m.booking.naver.com/booking/10/bizes/616679/items/8315533" target="_blank" rel="noopener">네이버 예약</a></span></li>
+      <li><img src="assets/img/loveholycs-1230-poster.jpg" width="1131" height="1600" alt="LOVEHOLYCS 〈Slow Letter: 나에게 쓰는 편지〉 공연 포스터" loading="lazy"><span class="d">12. 30. (수) 19:00 · 1층 아트홀</span><b>LOVEHOLYCS 〈Slow Letter: 나에게 쓰는 편지〉</b><span>피아니스트 박지원·홍경아·조원희 · 전석 1만 원 · 예약 1533-8771</span></li>
+      <li><img src="mgallery/img/aura-1211.jpg" width="1080" height="1350" alt="2층 M갤러리 사진전 AURA 전시장" loading="lazy"><span class="d">매일 10:00~18:00 · 2층</span><b>신불당아트센터 M갤러리</b><span>지금 열리는 전시는 <a href="mgallery/exhibitions.html">여기서 보기 →</a></span></li>
     </ul>
     <div class="letter">
       <div>

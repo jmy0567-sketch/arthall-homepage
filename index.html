@@ -174,6 +174,15 @@ section{padding-block:clamp(64px,9vw,112px)}
 .next{background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:22px 24px;margin-bottom:28px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
 .next b{font-family:var(--f-display);font-weight:500;font-size:var(--s-lg)}
 .next p{font-size:var(--s-sm);color:var(--ink-2)}
+.yt-play{all:unset;cursor:pointer;position:absolute;inset:0;display:block}
+.yt-play img{width:100%;height:100%;object-fit:cover;filter:brightness(.82);transition:filter .3s}
+.yt-play:hover img{filter:brightness(.95)}
+.yt-btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;background:rgba(200,30,30,.92);color:#fff;display:grid;place-items:center;font-size:26px;padding-left:4px;box-sizing:border-box}
+.yt-lab{position:absolute;left:14px;bottom:12px;color:#fff;font-size:var(--s-sm);font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+
+.next-pics{display:flex;gap:10px;margin-top:14px}
+.next-pics img{height:200px;width:auto;border-radius:6px;object-fit:cover;box-shadow:0 2px 10px rgba(26,13,16,.12)}
+@media (max-width:560px){.next-pics img{height:auto;width:calc(50% - 5px)}}
 /* 예약 필수 배지: 빨강↔흰색으로 1초마다 깜빡임 (움직임 줄이기 설정이면 위 규칙으로 멈춤) */
 .must{display:inline-block;padding:.12em .62em;border-radius:999px;background:var(--must);color:#fff;font-weight:700;font-style:normal;letter-spacing:.02em;line-height:1.45;box-shadow:inset 0 0 0 2px var(--must);animation:must 1s steps(1,end) infinite}
 .must-lg{font-size:var(--s-lg);padding:.2em .8em;margin-left:.3em;vertical-align:middle}
@@ -212,7 +221,7 @@ section{padding-block:clamp(64px,9vw,112px)}
 .floor.main p{color:var(--on-stage-2)}
 .floor .body{display:grid;gap:8px;min-width:0}
 .floor .pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
-.floor .pics img{border-radius:6px;aspect-ratio:16/10;object-fit:cover;width:100%}
+.floor .pics img{border-radius:6px;aspect-ratio:16/10;object-fit:cover;width:100%;height:auto}
 .floor .pics img:only-child{grid-column:1/-1}
 .spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px;margin:6px 0 0;font-size:var(--s-sm)}
 .spec div{display:grid;gap:0}
@@ -224,7 +233,7 @@ section{padding-block:clamp(64px,9vw,112px)}
 /* ---------- visit ---------- */
 .visit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .visit article{display:grid;grid-template-rows:auto 1fr;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.visit img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.visit img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
 .visit .vb{padding:20px 22px 24px;display:grid;gap:8px;align-content:start}
 .visit h3{font-size:var(--s-lg)}
 .visit p{font-size:var(--s-sm);color:var(--ink-2)}
@@ -255,7 +264,7 @@ section{padding-block:clamp(64px,9vw,112px)}
 /* ---------- short rental ---------- */
 .short-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:16px}
 .sp{display:grid;grid-template-rows:auto 1fr;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}
-.sp img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.sp img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
 .sp-b{padding:18px 20px 22px;display:grid;gap:8px;align-content:start}
 .sp-k{font-size:var(--s-xs);letter-spacing:.06em;font-weight:600;color:var(--oxblood)}
 .sp h3{font-size:var(--s-lg)}
@@ -337,6 +346,8 @@ section{padding-block:clamp(64px,9vw,112px)}
 .loc dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 28px;border-top:1px solid var(--ink);padding-top:20px}
 .loc dt{font-weight:600}
 .loc dd{margin:0;color:var(--ink-2)}
+.loc-pics{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.loc-pics img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
 .maplinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 @media (max-width:760px){.loc{grid-template-columns:1fr}}
 
@@ -351,6 +362,7 @@ section{padding-block:clamp(64px,9vw,112px)}
 .ig-empty{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;padding:26px 28px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
 .ig-empty b{font-family:var(--f-display);font-weight:500;font-size:var(--s-lg);display:block}
 .ig-empty p{font-size:var(--s-sm);color:var(--ink-2)}
+.ig-empty .ig-fb{flex:1 1 100%;margin-bottom:4px}
 @media (max-width:760px){.ig-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ig-grid a:nth-child(n+7){display:none}}
 
 footer{background:var(--stage);color:var(--on-stage-2);font-size:var(--s-xs);padding-block:40px 110px}
@@ -483,6 +495,7 @@ footer a{color:var(--on-stage)}
       <div>
         <b>12월 공연: 12. 17.(목) 19:30 비엔나 첼로 앙상블 · 12. 27.(일) 19:30 커피 콘서트 · 12. 30.(수) 19:00 LOVEHOLYCS 〈Slow Letter: 나에게 쓰는 편지〉</b>
         <p>17일·27일은 누구나 무료, 30일은 전석 1만 원 · 모두 예약 필수(전화 1533-8771). 17일·27일은 <a href="https://m.booking.naver.com/booking/10/bizes/616679/items/8315524" target="_blank" rel="noopener">12/17 첼로 네이버 예약</a> · <a href="https://m.booking.naver.com/booking/10/bizes/616679/items/8315533" target="_blank" rel="noopener">12/27 커피 콘서트 네이버 예약</a>으로도 바로 잡으실 수 있어요. 지난 공연은 아래에서 전체 영상으로 다시 보실 수 있어요.</p>
+        <div class="next-pics"><img src="assets/img/card12-vienna-1930.jpg" width="1080" height="1350" alt="12월 17일(목) 저녁 7시 30분 비엔나 첼로 앙상블 안내. 1층 아트홀 무대" loading="lazy"><img src="assets/img/loveholycs-1230-poster.jpg" width="1131" height="1600" alt="12월 30일(수) LOVEHOLYCS 〈Slow Letter: 나에게 쓰는 편지〉 공연 포스터" loading="lazy"></div>
       </div>
       <a class="btn num" href="yearend.html">송년회 대관 보기 →</a>
     </div>
@@ -496,7 +509,7 @@ footer a{color:var(--on-stage)}
           <span class="chev" aria-hidden="true">▾</span>
         </button>
         <div class="detail" id="d5" hidden>
-          <div class="ytv" style="position:relative;aspect-ratio:16/9;margin:0 0 14px;border-radius:12px;overflow:hidden;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/if81gsznN7U" title="필름콘서트 전체 공연 영상" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
+          <div class="ytv" data-yt="if81gsznN7U" data-title="필름콘서트 전체 공연 영상" style="position:relative;aspect-ratio:16/9;margin:0 0 14px;border-radius:12px;overflow:hidden;background:#000"><button type="button" class="yt-play" aria-label="필름콘서트 전체 공연 영상 재생"><img src="assets/img/film-stage-1.jpg" width="1080" height="810" alt="필름콘서트 무대에서 노래하는 소프라노와 LED 영상" loading="lazy"><span class="yt-btn" aria-hidden="true">▶</span><span class="yt-lab">전체 공연 영상 보기</span></button></div>
           <div class="strip">
             <button data-cap="400인치 LED 앞 오카리나 연주"><img src="assets/img/film-stage-1.jpg" alt="바다 풍경 영상이 켜진 400인치 LED 앞에서 오카리나를 연주하는 모습" loading="lazy"></button>
             <button data-cap="1층 아트홀 무대의 오카리나 연주"><img src="assets/img/film-stage-2.jpg" alt="거리 풍경 영상이 켜진 무대에서 오카리나를 연주하는 모습" loading="lazy"></button>
@@ -518,11 +531,11 @@ footer a{color:var(--on-stage)}
           <span class="chev" aria-hidden="true">▾</span>
         </button>
         <div class="detail" id="d0">
-          <div class="ytv" style="position:relative;aspect-ratio:16/9;margin:0 0 14px;border-radius:12px;overflow:hidden;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/5z_SQP0-btU" title="오페라 아리아와 가곡의 밤 전체 공연 영상" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
+          <div class="ytv" data-yt="5z_SQP0-btU" data-title="오페라 아리아와 가곡의 밤 전체 공연 영상" style="position:relative;aspect-ratio:16/9;margin:0 0 14px;border-radius:12px;overflow:hidden;background:#000"><button type="button" class="yt-play" aria-label="오페라 아리아와 가곡의 밤 전체 공연 영상 재생"><img src="assets/img/opera1112-th-1.jpg" width="1600" height="1200" alt="오페라 아리아와 가곡의 밤 무대와 객석" loading="lazy"><span class="yt-btn" aria-hidden="true">▶</span><span class="yt-lab">전체 공연 영상 보기</span></button></div>
           <div class="strip">
             <button data-cap="「오페라 아리아와 가곡의 밤」 포스터"><img src="assets/img/poster-artmsingers-1112-must.jpg" alt="아트엠싱어즈 특별기획 2인 음악회 「오페라 아리아와 가곡의 밤」 포스터" loading="lazy"></button>
             <button data-cap="「오페라 아리아와 가곡의 밤」 프로그램"><img src="assets/img/program-artmsingers-1112.jpg" alt="「오페라 아리아와 가곡의 밤」 프로그램: 1부 외국 가곡, 2부 오페라 아리아, 3부 한국 가곡" loading="lazy"></button>
-            <button data-cap="샹들리에 아래 1층 아트홀"><img src="assets/img/hall-wide.jpg" alt="2층에서 내려다본 1층 아트홀과 샹들리에" loading="lazy"></button>
+            <button data-cap="11월 12일 공연 날, 샹들리에 아래 객석"><img src="assets/img/opera1112-th-2.jpg" width="1600" height="1200" alt="11월 12일 「오페라 아리아와 가곡의 밤」 공연 중인 1층 아트홀 무대와 객석" loading="lazy"></button>
           </div>
           <dl>
             <dt>일시</dt><dd>2026년 11월 12일 (목) 오후 7시 30분</dd>
@@ -661,7 +674,8 @@ footer a{color:var(--on-stage)}
     </div>
     <div class="ig-grid" id="ig-grid" data-feed="" data-count="8" hidden></div>
     <div class="ig-empty" id="ig-empty">
-      <div><b>@shinbuldang_artcenter</b><p>최신 공연 소식과 무대 사진은 인스타그램에서 확인하세요.</p></div>
+      <div class="ig-grid ig-fb"><a href="https://www.instagram.com/shinbuldang_artcenter/" target="_blank" rel="noopener" data-cap="오페라 아리아와 가곡의 밤 공연 현장" aria-label="오페라 아리아와 가곡의 밤 공연 현장 (인스타그램 새 창)"><img src="assets/img/opera1112-th-2.jpg" width="1600" height="1200" alt="오페라 아리아와 가곡의 밤 공연 현장" loading="lazy"></a><a href="https://www.instagram.com/shinbuldang_artcenter/" target="_blank" rel="noopener" data-cap="트리오판테온 정기연주회 무대" aria-label="트리오판테온 정기연주회 무대 (인스타그램 새 창)"><img src="assets/img/trio-night.jpg" width="1600" height="1200" alt="트리오판테온 정기연주회 무대" loading="lazy"></a><a href="https://www.instagram.com/shinbuldang_artcenter/" target="_blank" rel="noopener" data-cap="필름콘서트 무대의 소프라노" aria-label="필름콘서트 무대의 소프라노 (인스타그램 새 창)"><img src="assets/img/film-stage-1.jpg" width="1080" height="810" alt="필름콘서트 무대의 소프라노" loading="lazy"></a><a href="https://www.instagram.com/shinbuldang_artcenter/" target="_blank" rel="noopener" data-cap="2층 M갤러리 사진전 AURA 전시장" aria-label="2층 M갤러리 사진전 AURA 전시장 (인스타그램 새 창)"><img src="mgallery/img/aura-1211.jpg" width="1080" height="1350" alt="2층 M갤러리 사진전 AURA 전시장" loading="lazy"></a><a href="https://www.instagram.com/shinbuldang_artcenter/" target="_blank" rel="noopener" data-cap="400인치 LED에 띄운 크리스마스 트리" aria-label="400인치 LED에 띄운 크리스마스 트리 (인스타그램 새 창)"><img src="assets/img/tree-led400-45-1209.jpg" width="1080" height="1350" alt="400인치 LED에 띄운 크리스마스 트리" loading="lazy"></a><a href="https://www.instagram.com/shinbuldang_artcenter/" target="_blank" rel="noopener" data-cap="1층 아트홀 활동보고회 시상" aria-label="1층 아트홀 활동보고회 시상 (인스타그램 새 창)"><img src="assets/img/case-1f-award.jpg" width="1200" height="900" alt="1층 아트홀 활동보고회 시상" loading="lazy"></a><a href="https://www.instagram.com/shinbuldang_artcenter/" target="_blank" rel="noopener" data-cap="샹들리에가 걸린 1층 아트홀과 카페" aria-label="샹들리에가 걸린 1층 아트홀과 카페 (인스타그램 새 창)"><img src="assets/img/hall-chandelier-1122.jpg" width="900" height="1600" alt="샹들리에가 걸린 1층 아트홀과 카페" loading="lazy"></a><a href="https://www.instagram.com/shinbuldang_artcenter/" target="_blank" rel="noopener" data-cap="1층 멜버른커피하우스 창가 자리" aria-label="1층 멜버른커피하우스 창가 자리 (인스타그램 새 창)"><img src="assets/img/cafe-hero-1126.jpg" width="1280" height="2276" alt="1층 멜버른커피하우스 창가 자리" loading="lazy"></a></div>
+            <div><b>@shinbuldang_artcenter</b><p>최신 공연 소식과 무대 사진은 인스타그램에서 확인하세요.</p></div>
       <a class="btn btn-line" href="https://www.instagram.com/shinbuldang_artcenter/" target="_blank" rel="noopener">인스타그램 열기 ↗</a>
     </div>
     <div class="blog-head"><h3>블로그 소식</h3><a href="https://blog.naver.com/jmy0567" target="_blank" rel="noopener">네이버 블로그 전체 보기 ↗</a></div>
@@ -683,8 +697,8 @@ footer a{color:var(--on-stage)}
         <figcaption>충남 천안시 서북구 불당34길 3-16</figcaption>
       </figure>
       <ol class="stack" reversed>
-        <li class="floor"><span class="lv">5F</span><div class="body"><h3>이벤트홀</h3><p class="num">100석 규모. 세미나·강연부터 연회와 파티까지 열 수 있는 공간입니다. 2시간 500,000원.</p></div></li>
-        <li class="floor"><span class="lv">3F</span><div class="body"><h3>M스테이션 · 세미나실과 갤러리</h3><p class="num">세미나실 4개: M스테이션1 48석 · M스테이션2 40석 · M스테이션3 20석 · VIP실 13석. 2시간 130,000원부터. 같은 층 M스테이션갤러리에서는 이달의 작가 초대전이 한 달씩 열립니다(무료 관람).</p></div></li>
+        <li class="floor"><span class="lv">5F</span><div class="body"><h3>이벤트홀</h3><p class="num">100석 규모. 세미나·강연부터 연회와 파티까지 열 수 있는 공간입니다. 2시간 500,000원.</p><div class="pics"><img src="assets/img/eventhall-1.jpg" width="966" height="725" alt="5층 이벤트홀. 나무 천장 아래 강의식으로 놓인 책상과 의자" loading="lazy"><img src="assets/img/case-5f-banquet.jpg" width="1600" height="1200" alt="5층 이벤트홀 연회 배치. 검은 테이블보를 씌운 원탁과 의자" loading="lazy"></div></div></li>
+        <li class="floor"><span class="lv">3F</span><div class="body"><h3>M스테이션 · 세미나실과 갤러리</h3><p class="num">세미나실 4개: M스테이션1 48석 · M스테이션2 40석 · M스테이션3 20석 · VIP실 13석. 2시간 130,000원부터. 같은 층 M스테이션갤러리에서는 이달의 작가 초대전이 한 달씩 열립니다(무료 관람).</p><div class="pics"><img src="assets/img/space/m1.jpg" width="1600" height="1200" alt="3층 M1 세미나실. 길게 놓인 강의용 책상과 앞쪽 스크린" loading="lazy"><img src="assets/img/space/vip.jpg" width="1600" height="1143" alt="3층 VIP 회의실. 긴 회의 테이블과 75인치 전자칠판" loading="lazy"></div></div></li>
         <li class="floor"><span class="lv">2F</span><div class="body"><h3>M갤러리 · 2층 관람석</h3><p><b>12월~1월 2층 전시: 상명대 C&amp;K Photoacademy 사진전 「AURA」 12. 10.(목)–12. 16.(수) → 고윤지 석사학위 청구전 「고요하고 또 화려하게」 12. 18.(금)–12. 28.(월) → 김영환(ZERON KIM) 초대전 「환상적 리얼리즘 展」 2027. 1. 1.(금)–1. 30.(토)</b> 여러 작가의 전시가 이어서 열리는 갤러리로, 매일 오전 10시~오후 6시(10:00–18:00) 문을 엽니다. 작품 옆 설명은 <a href="docent/">오디오 도슨트</a>로도 들을 수 있고, 전시를 본 뒤 2층 관람석에서 아트홀 무대를 내려다볼 수 있습니다. <a href="mgallery/">M갤러리 홈페이지에서 작품 보기 →</a></p><div class="pics"><img src="mgallery/img/aura-1211.jpg" alt="2층 M갤러리 12월 상명대 C&amp;K Photoacademy 사진전 AURA 전시 모습" loading="lazy"></div></div></li>
         <li class="floor main"><span class="lv">1F</span>
           <div class="body">
@@ -791,7 +805,8 @@ footer a{color:var(--on-stage)}
           <a href="#fees">사용료 기준 보기 →</a>
         </div>
       </article>
-      <article class="sp noimg">
+      <article class="sp">
+        <img src="assets/img/space/m3.jpg" width="1600" height="1200" alt="3층 M3 세미나실. 그림이 걸린 벽 앞 교육용 책상" loading="lazy">
         <div class="sp-b num">
           <span class="sp-k">3층 세미나홀 · 13~50명</span>
           <h3>세미나실 4곳</h3>
@@ -803,7 +818,8 @@ footer a{color:var(--on-stage)}
           <a href="seminar.html">세미나실 사진·요금 보기 →</a>
         </div>
       </article>
-      <article class="sp noimg">
+      <article class="sp">
+        <img src="assets/img/eventhall-use-2.jpg" width="966" height="725" alt="5층 이벤트홀에서 열린 사업 설명회. 스크린 앞 발표자와 가득 찬 객석" loading="lazy">
         <div class="sp-b num">
           <span class="sp-k">5층 이벤트홀 · 100석</span>
           <h3>강연·연회 겸용</h3>
@@ -958,6 +974,7 @@ footer a{color:var(--on-stage)}
       <dt>운영</dt><dd>공간 이용 오전 9:30 ~ 오후 10:00 · 카페 매일 09:00~22:00 · M갤러리 매일 10:00~18:00</dd>
       <dt>문의</dt><dd>1533-8771</dd>
     </dl>
+    <div class="loc-pics"><img src="assets/img/ext-lane-1122.jpg" width="900" height="1600" alt="신불당아트센터로 들어오는 골목과 건물 입구" loading="lazy"><img src="assets/img/ext-door34-1122.jpg" width="900" height="1600" alt="1층 멜버른커피하우스 나무 출입문" loading="lazy"></div>
   </div>
 </section>
 
@@ -1083,6 +1100,11 @@ footer a{color:var(--on-stage)}
 })();
 </script>
 
+<script>
+document.addEventListener('click',function(e){var b=e.target.closest('.yt-play');if(!b)return;var d=b.parentNode,f=document.createElement('iframe');
+f.src='https://www.youtube-nocookie.com/embed/'+d.dataset.yt+'?autoplay=1';f.title=d.dataset.title;f.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';f.allowFullscreen=true;
+f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0';d.replaceChild(f,b);});
+</script>
 <script src="assets/live.js?v=1212b" defer></script>
 <script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script>
 <script type="text/javascript">if(!wcs_add) var wcs_add = {};wcs_add["wa"] = "88f1dc14c3c978";if(window.wcs){wcs_do();}</script>

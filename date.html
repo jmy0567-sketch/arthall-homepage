@@ -260,6 +260,8 @@ section{padding-block:clamp(64px,9vw,120px)}
 .steps li{counter-increment:s;padding:22px 18px;background:#fff;border:1px solid var(--line-light);border-radius:8px;display:grid;gap:8px;align-content:start}
 .steps li::before{content:counter(s);font-family:var(--f-display);font-weight:700;font-size:var(--s-xl);color:var(--oxblood);line-height:1}
 .steps b{font-weight:600}
+.steps li img{order:-1;display:block;width:calc(100% + 36px);max-width:none;height:auto;margin:-22px -18px 6px;aspect-ratio:4/3;object-fit:cover;border-radius:8px 8px 0 0}
+.steps li{overflow:hidden}
 .steps span{font-size:var(--s-sm);color:var(--ink-2)}
 @media (max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.steps{grid-template-columns:1fr}}
@@ -329,7 +331,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 .rooms b{display:block;font-size:var(--s-lg);color:var(--gold-soft)}
 @media (max-width:760px){.rooms{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pics2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
-.pics2 img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+.pics2 img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
 @media (max-width:560px){.pics2{grid-template-columns:1fr}}
 </style>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -391,10 +393,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
       <h2 id="course-title">이렇게 둘러보세요</h2>
     </div>
     <ol class="steps">
-      <li><b>1층 멜버른커피하우스</b><span>붉은 벽 무대와 대형 샹들리에가 보이는 자리에서 커피 한 잔</span></li>
-      <li><b>2층 M갤러리</b><span>지금 열리는 전시를 무료로 관람</span></li>
-      <li><b>2층 관람석</b><span>샹들리에와 무대를 내려다보는 사진 명소</span></li>
-      <li><b>공연 있는 날 저녁</b><span>1층 아트홀 공연까지 (공연마다 예약 확인)</span></li>
+      <li><img src="assets/img/cafe-photo-1122-3.jpg" width="1200" height="1600" alt="1층 멜버른커피하우스 아치형 창과 벽돌 벽 아래 자리" loading="lazy"><b>1층 멜버른커피하우스</b><span>붉은 벽 무대와 대형 샹들리에가 보이는 자리에서 커피 한 잔</span></li>
+      <li><img src="mgallery/img/aura-1211.jpg" width="1080" height="1350" alt="2층 M갤러리 사진전 AURA 전시장" loading="lazy"><b>2층 M갤러리</b><span>지금 열리는 전시를 무료로 관람</span></li>
+      <li><img src="assets/img/hall-wide.jpg" width="1600" height="1200" alt="2층 관람석에서 내려다본 1층 아트홀과 샹들리에" loading="lazy"><b>2층 관람석</b><span>샹들리에와 무대를 내려다보는 사진 명소</span></li>
+      <li><img src="assets/img/trio-night.jpg" width="1600" height="1200" alt="도시 야경 영상이 흐르는 LED 앞 피아노 삼중주 공연" loading="lazy"><b>공연 있는 날 저녁</b><span>1층 아트홀 공연까지 (공연마다 예약 확인)</span></li>
     </ol>
   </div>
 </section>

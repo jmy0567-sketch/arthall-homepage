@@ -69,7 +69,7 @@ ARTISTS = [
         '경력': ['단원미술대상전 심사위원 역임', '대한민국미술대전 심사위원 역임', '대전직할시전 초대작가·심사위원·운영위원 역임', '충남미술대전 초대작가·심사위원·운영위원 역임', '나혜석미술공모전 심사위원 역임', '한남대 회화과·미술과 대학원, 남서울대 강사 역임'],
         '현재': ['창형전, 상형전, 한국미술협회, 한국수채화작가회', '갤러리아 백화점 문화센터 서양화 강사'],
        }),
-  dict(id='ko', ko='고성희', en='', field='조각 · 유리공예', rep=None,
+  dict(id='ko', ko='고성희', en='', field='조각 · 유리공예', rep=None, pics=['ko-glass-1', 'ko-glass-2', 'ko-show-2025'],  # 12/12 공식 홈페이지 身體視詩(2025) 전시 페이지의 작품·포스터 사진
        intro='남서울대학교 유리공예 교수이자 조각가예요. 2025년 여름 M갤러리에서 고영환 작가와 2인전 「身體視詩」를 열었어요.',
        insta='', cv={'전시': ['2025 조각가 고성희·고영환 身體視詩 (신불당아트센터 M갤러리, 천안)']}),
 ]
@@ -222,7 +222,7 @@ def sched_card(x, show='2000-01-01'):
     on = show <= TODAY <= x['end']
     st = T('soon') if TODAY < x['start'] else T('now')
     ph = (f'<div class="ph"><img src="{P()}img/{x["img"]}.jpg" alt="{E(ex_title(x["title"]))}" loading="lazy"></div>' if x['img']
-          else f'<div class="ph empty">{E(ex_title(x["title"]))}</div>')
+          else f'<div class="ph empty title-card"><span class="tc-k">M GALLERY · 2F</span><b>{E(ex_title(x["title"]))}</b><span class="tc-w">{E(who(x["who"]))}</span><span class="tc-d">{E(x["when"])}</span></div>')
     return (f'<div class="ex-card" data-ex-show="{show}" data-ex-start="{x["start"]}" data-ex-end="{x["end"]}"' + ('' if on else ' hidden') + '>'
             f'{ph}<div class="ex-meta"><span class="st" data-ex-state data-now="{E(T("now"))}" data-soon="{E(T("soon"))}">{E(st)}</span><span class="ar">{E(who(x["who"]))}</span>'
             f'<span class="ti">{E(ex_title(x["title"]))}</span><span class="dt">{E(x["when"])}<br>{E(ex_where(x["where"]))}</span></div></div>')
@@ -238,6 +238,8 @@ def sched_hero(x):
 def name_card(a):
     if a['rep']:
         ph = f'<div class="ph"><img src="{P()}img/{a["id"]}-{a["rep"]:02d}.jpg" alt="{E(aname(a["id"]))}" loading="lazy"></div>'
+    elif a.get('pics'):
+        ph = f'<div class="ph"><img src="{P()}img/{a["pics"][0]}.jpg" alt="{E(aname(a["id"]))}" loading="lazy"></div>'
     else:
         ph = f'<div class="ph empty">{E(aname(a["id"])[0])}</div>'
     return f'<a class="name-card" href="{a["id"]}.html">{ph}<div><b>{E(aname(a["id"]))}</b><span>{E(asub(a["id"]))}</span></div></a>'
@@ -309,6 +311,7 @@ def exhibitions_pages():
     s += f'<div class="wrap">{tabs(2)}<ul class="list">{rows}</ul><p class="faint" style="margin-top:14px"><a href="{OFFICIAL}galleryPast" target="_blank" rel="noopener">{E(T("all_past"))}</a></p></div>'
     write('exhibitions-past.html', s + foot())
 
+from PIL import Image as _I2
 def artist_page(a):
     aid = a['id']; works = W.get(aid, [])
     nm = aname(aid)
@@ -317,7 +320,7 @@ def artist_page(a):
     desc = f"{T('t_artist_suffix')} {nm}. {afield(aid)}."
     _i = aintro(aid).strip()
     if _i: desc = (desc + ' ' + _i)[:150].rstrip() + ('…' if len(desc + ' ' + _i) > 150 else '')
-    img = f'img/{aid}-{a["rep"]:02d}.jpg' if a['rep'] else 'img/install-room.jpg'
+    img = f'img/{aid}-{a["rep"]:02d}.jpg' if a['rep'] else (f'img/{a["pics"][0]}.jpg' if a.get('pics') else 'img/install-room.jpg')
     s = head(title, desc, f'{aid}.html', cur='artists.html', image=img, ld=ld)
     mine = [x for x in EXHIBITIONS if aid in x[5]]
     sub = [('#about', T('about'))] + ([('#works', f"{T('works')} {len(works)}")] if works else []) + ([('#exhibitions', T('exh'))] if mine else []) + [('#cv', T('cv'))]
@@ -341,10 +344,16 @@ def artist_page(a):
         s += f'<section class="block" id="works" style="scroll-margin-top:140px"><div class="viewbar"><h2>{E(T("works"))}</h2><span class="faint">{E(T("tap"))}</span></div><div class="tiles">'
         s += ''.join(tile(aid, i + 1) for i in range(len(works))) + '</div></section>'
     else:
-        s += f'<section class="block"><p class="muted">{E(T("preparing"))}</p></section>'
+        if a.get('pics'):
+            from PIL import Image as _I
+            def _wh(k): return _I.open(os.path.join(HERE, 'img', k + '.jpg')).size
+            _cap = f'{E(nm)} · {E(ex_title("身體視詩"))} 2025'
+            s += f'<section class="block" id="works" style="scroll-margin-top:140px"><div class="viewbar"><h2>{E(T("works"))}</h2><span class="faint">{E(T("tap"))}</span></div><div class="tiles">' + ''.join(f'<figure class="tile" style="margin:0"><button class="sq" type="button" data-set="{aid}" data-src="{P()}img/{k}.jpg" data-alt="{_cap}" data-caphtml="{E(_cap)}" data-work="{_cap}" aria-label="{_cap}"><img src="{P()}img/{k}.jpg" width="{_wh(k)[0]}" height="{_wh(k)[1]}" alt="{_cap}" loading="lazy"></button><figcaption class="cap">{_cap}</figcaption></figure>' for k in a['pics'] if 'show' not in k) + '</div></section>'
+        if not a.get('pics'):
+            s += f'<section class="block"><p class="muted">{E(T("preparing"))}</p></section>'
     if mine:
         rows = ''.join(f'<li><time>{E(x[3])}</time><span>' + (f'<a href="{OFFICIAL}{x[7]}" target="_blank" rel="noopener">' if x[7] else '') + f'{E(ex_title(x[2]))}' + ('</a>' if x[7] else '') + f' <span class="faint">{E(ex_where(x[4]))}</span></span></li>' for x in mine)
-        s += f'<section class="block" id="exhibitions" style="scroll-margin-top:140px"><h2>{E(T("mg_exh"))}</h2><ul class="list">{rows}</ul></section>'
+        s += f'<section class="block" id="exhibitions" style="scroll-margin-top:140px"><h2>{E(T("mg_exh"))}</h2><ul class="list">{rows}</ul>' + ''.join(f'<img src="{P()}img/{k}.jpg" width="{_I2.open(os.path.join(HERE, "img", k + ".jpg")).size[0]}" height="{_I2.open(os.path.join(HERE, "img", k + ".jpg")).size[1]}" alt="{E(nm)} · {E(ex_title("身體視詩"))} 2025 poster" loading="lazy" style="display:block;width:min(360px,100%);height:auto;margin-top:16px;box-shadow:0 8px 20px -12px rgba(0,0,0,.4)">' for k in a.get('pics', []) if 'show' in k) + '</section>'
     def ul(items, cut=5):
         if len(items) > cut:
             return '<ul>' + ''.join(f'<li>{E(x)}</li>' for x in items[:cut]) + '</ul><details><summary>+</summary><ul>' + ''.join(f'<li>{E(x)}</li>' for x in items[cut:]) + '</ul></details>'
