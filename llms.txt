@@ -46,3 +46,6 @@
 - 인원별 예상 대관료(부가세 별도, 참고용): 30명 = 5층 이벤트홀 3시간 650,000원 / 50명 = 1층 아트홀 기본 4시간 700,000원 / 100명 = 아트홀만 쓰면 기본 4시간 700,000원, 5층 이벤트홀 연회까지 하면 협의. 식사(센터 지정업체 출장 뷔페)·연주자·현수막 별도.
 - 공간 답사(무료) 네이버 예약: https://m.booking.naver.com/booking/10/bizes/616679/items/8315472
 - 자세히: https://jmy0567-sketch.github.io/arthall-homepage/yearend.html#left
+
+## 대관 가이드 글
+- [천안 150석 공연장 대관 비용, 얼마 들까](https://jmy0567-sketch.github.io/arthall-homepage/guide/arthall-rental-cost.html): 아트홀 기본 4시간 70만 원·2시간 이내 60만 원(부가세 별도), 장비 별도 금액, 주차
