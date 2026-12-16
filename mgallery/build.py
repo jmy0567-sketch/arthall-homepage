@@ -367,7 +367,7 @@ def buy_page():
     s = head(f"{T('t_buy')} | {T('t_suffix')}", T('d_buy'), 'buy.html', cur='buy.html')
     steps = ''.join(f'<li><time>{E(a)}</time><span>{E(b)}</span></li>' for a, b in T('steps'))
     s += f'<div class="wrap a-head"><h1>{E(T('t_buy'))}</h1></div>'
-    s += f'''<div class="wrap"><section class="block"><h2>{E(T('buy_h'))}</h2>
+    s += f'''<div class="wrap">{CALM_KO if L == 'ko' else ''}<section class="block"><h2>{E(T('buy_h'))}</h2>
 <div class="about" style="padding-top:0"><div style="display:grid;gap:16px"><p>{E(T('buy_p'))}</p><ul class="list">{steps}</ul></div>
 <div class="side"><p><b>{E(T('rec_h'))}</b></p><p class="muted">{E(T('rec_p'))}</p>
 <div class="btns" style="margin-top:6px"><a class="btn" href="{KAKAO}/chat" target="_blank" rel="noopener">{E(T('rec_btn'))}</a><button class="btn line" type="button" data-ask="">{E(T('other_btn'))}</button></div>
@@ -375,6 +375,28 @@ def buy_page():
 {GIFT_KO if L == 'ko' else ''}
 <section class="block"><h2>{E(T('by_artist'))}</h2><div class="names">{''.join(name_card(a) for a in ARTISTS)}</div></section></div>'''
     write('buy.html', s + foot())
+
+# 12/16 이상한마케팅 진단 TOP10 8번: "살 것 같은 부담·카톡 어색함" 걱정에 미리 적어 둔 흐름으로 답함 (관람 시간은 hours_v와 같게)
+CALM_KO = f'''<section class="block" id="calm"><h2>관람만 하셔도 됩니다</h2>
+<div class="about" style="padding-top:0"><div style="display:grid;gap:14px">
+<p>그림을 잘 몰라도, 살 생각이 없어도 괜찮아요. 천천히 보고 가세요. 마음에 드는 작품이 생기면 그때 물어보셔도 됩니다.</p>
+<ul class="list">
+<li><time>관람</time><span>무료</span></li>
+<li><time>운영시간</time><span>매일 10:00–18:00</span></li>
+<li><time>주차</time><span>건물 지하주차장 2시간 무료</span></li>
+<li><time>장소</time><span>신불당아트센터 2층 · 1층은 멜버른커피하우스</span></li>
+</ul>
+</div>
+<div class="side"><p><b>카톡으로는 이렇게 보내 주세요</b></p>
+<p class="muted">세 가지만 있으면 어울리는 작품을 추려 드려요.</p>
+<ul class="list">
+<li><time>① 공간 사진</time><span>걸 곳 사진 한 장 (거실 벽, 가게 카운터 뒤, 병원 대기실 등)</span></li>
+<li><time>② 예산</time><span>생각하신 대략의 금액대</span></li>
+<li><time>③ 분위기</time><span>밝은 색, 차분한 추상화, 꽃 그림처럼 한마디</span></li>
+</ul>
+<p class="muted" style="border-left:3px solid var(--line);padding-left:12px">예: "거실 소파 위 벽이에요. 폭은 2m쯤이고, 예산은 ○○만 원 안팎이에요. 밝고 따뜻한 느낌이면 좋겠어요."</p>
+<div class="btns" style="margin-top:6px"><a class="btn" href="{KAKAO}/chat" target="_blank" rel="noopener">카톡으로 보내기</a></div>
+</div></div></section>'''
 
 GIFT_KO = '''<section class="block" id="gift"><h2>개업·이사 선물로 그림 고르기</h2>
 <div class="about" style="padding-top:0"><div style="display:grid;gap:14px">

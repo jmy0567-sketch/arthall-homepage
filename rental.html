@@ -396,6 +396,20 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 .fee{width:100%;border-collapse:collapse;background:#fff;color:var(--ink);font-size:var(--s-sm);min-width:480px}
 .fee th,.fee td{padding:12px 14px;border-bottom:1px solid var(--line-light);text-align:left}
 .fee th{background:var(--lobby-2);font-weight:600}
+/* 12/16 포함 / 따로 드는 것 */
+.incl{margin-bottom:clamp(32px,5vw,48px);scroll-margin-top:90px}
+.incl h3{font-family:var(--f-display);font-weight:500;font-size:var(--s-lg);color:var(--oxblood)}
+.incl-lead{margin:10px 0 18px;max-width:760px;color:var(--ink)}
+.incl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.incl-box{background:#fff;border:1px solid var(--line-light);border-radius:10px;padding:18px 20px;color:var(--ink)}
+.incl-box.in{border-top:4px solid var(--oxblood)}
+.incl-box.out{border-top:4px solid var(--gold)}
+.incl-tag{font-weight:600;font-size:var(--s-sm);margin-bottom:10px;color:var(--ink-2)}
+.incl-box ul{margin:0;padding-left:1.1em;display:grid;gap:7px;font-size:var(--s-sm)}
+.incl-box .fee{min-width:0}
+.incl-box .fee td{padding:9px 4px}
+.incl-box .fee td:last-child{text-align:right;white-space:nowrap}
+@media (max-width:760px){.incl-grid{grid-template-columns:1fr}}
 .steps{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;counter-reset:s}
 .steps li{background:#fff;border:1px solid var(--line-light);border-radius:10px;padding:16px;display:grid;gap:4px;color:var(--ink);counter-increment:s}
 .steps li b::before{content:counter(s)'. ';color:var(--oxblood)}
@@ -629,6 +643,39 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     <div class="sec-head">
       <p class="eyebrow">요금 · 절차</p>
       <h2 id="fees-title">요금표 (부가세 별도)</h2>
+    </div>
+    <div class="incl" id="incl">
+      <h3>아트홀 대관료에 들어 있는 것과 따로 드는 것</h3>
+      <p class="incl-lead">아트홀은 <b>4시간 700,000원</b>, <b>2시간 이내 600,000원</b>, 1시간 늘릴 때마다 100,000원입니다(모두 부가세 별도). 따로 드는 것은 '쓸 때만 따로' 칸에 모두 모았습니다. 필요한 것만 고르시면 됩니다.</p>
+      <div class="incl-grid">
+        <div class="incl-box in">
+          <p class="incl-tag">대관료에 포함</p>
+          <ul>
+            <li>1층 아트홀 공간 (2층 관람석 포함 약 150석)</li>
+            <li>정규 4시간: 오전 11:00~15:00 또는 오후 17:00~21:00</li>
+            <li>건물 지하주차장 2시간 무료 (차량 20대)</li>
+            <li>옆 주차빌딩 주차권 30매 (4시간 대관 2시간권, 2시간 이내 대관 1시간권)</li>
+            <li>계약 전 공간 답사·방문 상담 (무료)</li>
+            <li>세금계산서 발행, 법인카드 결제</li>
+          </ul>
+        </div>
+        <div class="incl-box out">
+          <p class="incl-tag">쓸 때만 따로 (부가세 별도)</p>
+          <table class="fee num">
+            <tbody>
+              <tr><td>400인치 LED</td><td>1회 100,000원</td></tr>
+              <tr><td>그랜드 피아노</td><td>1회 50,000원</td></tr>
+              <tr><td>기본 녹화</td><td>100,000원</td></tr>
+              <tr><td>조명 · 냉난방</td><td>1시간 30,000원</td></tr>
+              <tr><td>1시간 추가</td><td>100,000원</td></tr>
+              <tr><td>음향</td><td>행사 구성에 맞춰 견적</td></tr>
+              <tr><td>커피·다과 · 출장 뷔페</td><td>종류·인원에 따라 견적</td></tr>
+              <tr><td>연주자 섭외 · 현수막</td><td>필요할 때 따로 견적</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="note">예: 피아노 발표회를 4시간 하고 피아노와 LED를 쓰면 700,000 + 50,000 + 100,000 = 850,000원(부가세 별도)에 조명·냉난방 쓰신 시간만큼 더해집니다. 질문 7가지에 하나씩 답한 글은 <a href="guide/rental-7-questions.html">여기</a>, 실제 행사 사례는 <a href="guide/rental-cases-by-event.html">행사 종류별 모음</a>에 있습니다.</p>
     </div>
     <div class="table-wrap">
       <table class="fee num">
