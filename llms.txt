@@ -53,3 +53,5 @@
 - [천안 150석 공연장 대관 비용, 얼마 들까](https://jmy0567-sketch.github.io/arthall-homepage/guide/arthall-rental-cost.html): 아트홀 기본 4시간 70만 원·2시간 이내 60만 원(부가세 별도), 장비 별도 금액, 주차
 - [천안 대관 전 꼭 묻는 질문 7가지](https://jmy0567-sketch.github.io/arthall-homepage/guide/rental-7-questions.html): 추가 비용(포함/별도 표), LED·피아노·마이크, 당일 진행 순서, 실제 사례, 작은 행사 요금, 주차, 전화 말고 문의하는 방법
 - [천안 대관 사례, 행사 종류별로 모았습니다](https://jmy0567-sketch.github.io/arthall-homepage/guide/rental-cases-by-event.html): 활동보고회(80명)·송년회·팔씨름 선발전·정기연주회·강연·학원 발표회·기업 워크숍과 기관 교육, 층별 사용 방법과 실제 사진
+- [천안 신년회·기업행사 장소, 무엇부터 보고 골라야 할까](https://jmy0567-sketch.github.io/arthall-homepage/guide/newyear-corporate-venue.html): 인원·무대 순서로 공간 고르기, 인원별 공간과 요금, 30명 65만 원·50~100명 70만 원 예시(부가세 별도), 5층 지정업체 출장 뷔페, 주차, 실제 기업·단체 행사
+- [천안 세미나실 대관 비용, 방 크기별로 얼마일까](https://jmy0567-sketch.github.io/arthall-homepage/guide/seminar-room-cost.html): 3층 M1 48석 20만·M2 40석 17만·M3 20석 13만·VIP 13석 20만 원(2시간, 부가세 별도), 1시간 추가 요금, 방별 장비, 5층 이벤트홀 100석 50만 원, 정기 대관
