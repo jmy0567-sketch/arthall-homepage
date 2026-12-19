@@ -82,6 +82,7 @@ A = {a['id']: a for a in ARTISTS}
 SCHEDULE = [
   dict(who='+상명대 C&K Photoacademy', title='AURA', when='2026. 12. 10 – 12. 16', where='2층 M갤러리 · 무료 관람 · 10:00–18:00', img='aura-1211', show='2026-12-01', start='2026-12-10', end='2026-12-16'),
   dict(who='+고윤지', title='고요하고 또 화려하게', when='2026. 12. 19 – 12. 27', where='2층 M갤러리 · 석사학위 청구전', img='ko-chandelier', show='2026-12-17', start='2026-12-19', end='2026-12-27'),
+  dict(who='yi', title='이정식 상설전', when='2026. 12. 19 – 12. 29', where='2층 VIP갤러리 · 전속 작가 상설전', img='yi-show-1219', show='2026-12-19', start='2026-12-19', end='2026-12-29'),  # 12/19 대표님 포스터·"김영환전 시작되면 끝"
   dict(who='+김영환(ZERON KIM)', title='환상적 리얼리즘 展', when='2026. 12. 30 – 2027. 1. 29', where='M갤러리·VIP갤러리 · 초대전', img='kimyh-moonjar', show='2026-12-28', start='2026-12-30', end='2027-01-29'),
 ]
 import datetime as _dt
