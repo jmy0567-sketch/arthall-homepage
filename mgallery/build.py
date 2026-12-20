@@ -82,6 +82,7 @@ A = {a['id']: a for a in ARTISTS}
 SCHEDULE = [
   dict(who='+상명대 C&K Photoacademy', title='AURA', when='2026. 12. 10 – 12. 16', where='2층 M갤러리 · 무료 관람 · 10:00–18:00', img='aura-1211', show='2026-12-01', start='2026-12-10', end='2026-12-16'),
   dict(who='+고윤지', title='고요하고 또 화려하게', when='2026. 12. 19 – 12. 27', where='2층 M갤러리 · 석사학위 청구전', img='ko-chandelier', show='2026-12-17', start='2026-12-19', end='2026-12-27'),
+  dict(who='+천안화랑협회 작가 15인', title='77만원의 감사선물展', when='2026. 12. 21 – 12. 31', where='M갤러리 등 4곳 · 전 작품 77만원(액자 포함, 10호 이하)', img='gift77-poster', show='2026-12-19', start='2026-12-21', end='2026-12-31'),  # 12/21 보도자료 기준(대표님 회장 협회 기획전), 블로그 막혀 홈페이지로
   dict(who='yi', title='이정식 상설전', when='2026. 12. 19 – 12. 29', where='2층 VIP갤러리 · 전속 작가 상설전', img='yi-show-1219', show='2026-12-19', start='2026-12-19', end='2026-12-29'),  # 12/19 대표님 포스터·"김영환전 시작되면 끝"
   dict(who='+김영환(ZERON KIM)', title='환상적 리얼리즘 展', when='2026. 12. 30 – 2027. 1. 29', where='M갤러리·VIP갤러리 · 초대전', img='kimyh-moonjar', show='2026-12-28', start='2026-12-30', end='2027-01-29'),
 ]
@@ -107,7 +108,8 @@ STRIP = ['install-room', 'install-merge3', 'install-fists', 'install-pastel']
 GUEST = {'고영환': {'ko': '고영환', 'en': 'Ko Younghwan', 'ja': 'コ・ヨンファン', 'zh': 'Ko Younghwan'},
          '상명대 C&K Photoacademy': {'ko': '상명대 C&K Photoacademy', 'en': 'Sangmyung Univ. C&K Photoacademy', 'ja': '祥明大学 C&K Photoacademy', 'zh': '祥明大学 C&K Photoacademy'},
          '고윤지': {'ko': '고윤지', 'en': '고윤지 (Ko Yunji)', 'ja': '고윤지', 'zh': '고윤지'},
-         '김영환(ZERON KIM)': {'ko': '김영환(ZERON KIM)', 'en': 'ZERON KIM', 'ja': 'ZERON KIM（キム・ヨンファン）', 'zh': 'ZERON KIM（金永焕）'}}
+         '김영환(ZERON KIM)': {'ko': '김영환(ZERON KIM)', 'en': 'ZERON KIM', 'ja': 'ZERON KIM（キム・ヨンファン）', 'zh': 'ZERON KIM（金永焕）'},
+         '천안화랑협회 작가 15인': {'ko': '천안화랑협회 작가 15인', 'en': 'Cheonan Gallery Association · 15 artists', 'ja': '天安画廊協会 · 作家15人', 'zh': '天安画廊协会 · 15位艺术家'}}
 
 # ---- 언어별 도우미 (build_lang에서 L을 바꾼다) ----
 L = 'ko'
