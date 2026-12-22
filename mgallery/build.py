@@ -84,7 +84,8 @@ SCHEDULE = [
   dict(who='+고윤지', title='고요하고 또 화려하게', when='2026. 12. 19 – 12. 27', where='2층 M갤러리 · 석사학위 청구전', img='ko-chandelier', show='2026-12-17', start='2026-12-19', end='2026-12-27'),
   dict(who='+천안화랑협회 작가 15인', title='77만원의 감사선물展', when='2026. 12. 21 – 12. 31', where='M갤러리 등 4곳 · 전 작품 77만원(액자 포함, 10호 이하)', img='gift77-poster', show='2026-12-19', start='2026-12-21', end='2026-12-31'),  # 12/21 보도자료 기준(대표님 회장 협회 기획전), 블로그 막혀 홈페이지로
   dict(who='yi', title='이정식 상설전', when='2026. 12. 19 – 12. 29', where='2층 VIP갤러리 · 전속 작가 상설전', img='yi-show-1219', show='2026-12-19', start='2026-12-19', end='2026-12-29'),  # 12/19 대표님 포스터·"김영환전 시작되면 끝"
-  dict(who='+김영환(ZERON KIM)', title='환상적 리얼리즘 展', when='2026. 12. 30 – 2027. 1. 29', where='M갤러리·VIP갤러리 · 초대전 · 오프닝 12/30(수) 16:00', img='kimyh-moonjar', show='2026-12-28', start='2026-12-30', end='2027-01-29'),
+  dict(who='+김영환(ZERON KIM)', title='환상적 리얼리즘 展', when='2026. 12. 30 – 2027. 1. 29', where='M갤러리·VIP갤러리 · 초대전 · 오프닝 12/30(수) 16:00', img='kimyh-moonjar', show='2026-12-28', start='2026-12-30', end='2027-01-29',
+       press=[('충남일보', 'Chungnam Ilbo', 'http://www.chungnamilbo.co.kr/news/articleView.html?idxno=927306'), ('금강일보', 'Geumgang Ilbo', 'https://www.ggilbo.com/news/articleView.html?idxno=1200033')]),  # 12/23 대표님 '가' 언론 보도 2건(12/16 기사)
 ]
 import datetime as _dt
 TODAY = (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(hours=9)).strftime('%Y-%m-%d')
@@ -228,7 +229,13 @@ def sched_card(x, show='2000-01-01'):
           else f'<div class="ph empty title-card"><span class="tc-k">M GALLERY · 2F</span><b>{E(ex_title(x["title"]))}</b><span class="tc-w">{E(who(x["who"]))}</span><span class="tc-d">{E(x["when"])}</span></div>')
     return (f'<div class="ex-card" data-ex-show="{show}" data-ex-start="{x["start"]}" data-ex-end="{x["end"]}"' + ('' if on else ' hidden') + '>'
             f'{ph}<div class="ex-meta"><span class="st" data-ex-state data-now="{E(T("now"))}" data-soon="{E(T("soon"))}">{E(st)}</span><span class="ar">{E(who(x["who"]))}</span>'
-            f'<span class="ti">{E(ex_title(x["title"]))}</span><span class="dt">{E(x["when"])}<br>{E(ex_where(x["where"]))}</span></div></div>')
+            f'<span class="ti">{E(ex_title(x["title"]))}</span><span class="dt">{E(x["when"])}<br>{E(ex_where(x["where"]))}</span>{press_line(x)}</div></div>')
+
+PRESS_L = {'ko': '언론 보도', 'en': 'Press', 'ja': '報道', 'zh': '媒体报道'}
+def press_line(x):
+    if not x.get('press'): return ''
+    links = ' · '.join(f'<a href="{u}" target="_blank" rel="noopener">{E(ko if L == "ko" else en)}</a>' for ko, en, u in x['press'])
+    return f'<span class="press">{E(PRESS_L[L])}: {links}</span>'
 
 def sched_hero(x):
     on = x['show'] <= TODAY <= x['end']

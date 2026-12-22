@@ -74,6 +74,8 @@ p{margin:0}
 .ex-meta .ar{font-size:1.05rem}
 .ex-meta .ti{font-style:italic}
 .ex-meta .dt{font-size:.84rem;color:var(--soft)}
+.ex-meta .press{font-size:.82rem;color:var(--soft);margin-top:4px}
+.ex-meta .press a{text-decoration:underline;text-underline-offset:2px}
 
 /* 작가 이름 목록 (갤러리현대식) */
 .names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}
