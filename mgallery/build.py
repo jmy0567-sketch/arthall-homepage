@@ -76,11 +76,11 @@ ARTISTS = [
 A = {a['id']: a for a in ARTISTS}
 
 # 전시: (상태, 작가 표시, 제목, 기간, 장소, 관련 작가 id들, 사진, 공식 페이지)
-# 12/12 대표님 확정: 2층 AURA(12/10~16) → 고윤지 석사학위 청구전(12/19~27, 12/16 포스터 기준) → 김영환 초대전(12/30~1/29, 12/16 대표님 "포스터대로"). 관람 10:00–18:00.
+# 12/12 대표님 확정: 2층 AURA(12/10~16) → 고윤지 석사학위 청구전(12/19~27, 12/16 포스터 기준) → 김영환 초대전(12/30~1/29, 12/16 대표님 "포스터대로"). 관람 10:00–20:00.
 # 날짜로 자동 전환: 빌드한 날 기준으로 글을 만들고, 페이지 안 ../assets/live.js가 매일 한국 시간으로 다시 고른다.
 #   show = 첫 화면에 나오기 시작하는 날, start = 개막(전이면 '예정'), end = 마지막 날(다음 날 지난 전시로)
 SCHEDULE = [
-  dict(who='+상명대 C&K Photoacademy', title='AURA', when='2026. 12. 10 – 12. 16', where='2층 M갤러리 · 무료 관람 · 10:00–18:00', img='aura-1211', show='2026-12-01', start='2026-12-10', end='2026-12-16'),
+  dict(who='+상명대 C&K Photoacademy', title='AURA', when='2026. 12. 10 – 12. 16', where='2층 M갤러리 · 무료 관람 · 10:00–20:00', img='aura-1211', show='2026-12-01', start='2026-12-10', end='2026-12-16'),
   dict(who='+고윤지', title='고요하고 또 화려하게', when='2026. 12. 19 – 12. 27', where='2층 M갤러리 · 석사학위 청구전', img='ko-chandelier', show='2026-12-17', start='2026-12-19', end='2026-12-27'),
   dict(who='+천안화랑협회 작가 15인', title='77만원의 감사선물展', when='2026. 12. 21 – 12. 31', where='M갤러리 등 4곳 · 전 작품 77만원(액자 포함, 10호 이하)', img='gift77-poster', show='2026-12-19', start='2026-12-21', end='2026-12-31'),  # 12/21 보도자료 기준(대표님 회장 협회 기획전), 블로그 막혀 홈페이지로
   dict(who='yi', title='이정식 상설전', when='2026. 12. 19 – 12. 29', where='2층 VIP갤러리 · 전속 작가 상설전', img='yi-show-1219', show='2026-12-19', start='2026-12-19', end='2026-12-29'),  # 12/19 대표님 포스터·"김영환전 시작되면 끝"
@@ -270,7 +270,7 @@ def write(name, s): open(os.path.join(OUT, name), 'w', encoding='utf-8').write(s
 
 def index():
     ld = {"@context": "https://schema.org", "@type": "ArtGallery", "name": "신불당아트센터 M갤러리", "alternateName": "M Gallery at Shinbuldang Art Center",
-          "url": BASE, "telephone": "1533-8771", "isAccessibleForFree": True, "openingHours": "Mo-Su 10:00-18:00",
+          "url": BASE, "telephone": "1533-8771", "isAccessibleForFree": True, "openingHours": "Mo-Su 10:00-20:00",
           "address": {"@type": "PostalAddress", "streetAddress": "불당34길 3-16 2층", "addressLocality": "천안시 서북구", "addressRegion": "충청남도", "addressCountry": "KR"},
           "sameAs": [KAKAO, "https://www.instagram.com/shinbuldang_artcenter/", ARTSY_GAL],
           "event": [{"@type": "ExhibitionEvent", "name": f"{who(x['who'])} 「{x['title']}」", "startDate": x['start'], "endDate": x['end'],
@@ -385,7 +385,7 @@ CALM_KO = f'''<section class="block" id="calm"><h2>관람만 하셔도 됩니다
 <p>그림을 잘 몰라도, 살 생각이 없어도 괜찮아요. 천천히 보고 가세요. 마음에 드는 작품이 생기면 그때 물어보셔도 됩니다.</p>
 <ul class="list">
 <li><time>관람</time><span>무료</span></li>
-<li><time>운영시간</time><span>매일 10:00–18:00</span></li>
+<li><time>운영시간</time><span>매일 10:00–20:00</span></li>
 <li><time>주차</time><span>건물 지하주차장 2시간 무료</span></li>
 <li><time>장소</time><span>신불당아트센터 2층 · 1층은 멜버른커피하우스</span></li>
 </ul>
@@ -411,7 +411,7 @@ GIFT_KO = '''<section class="block" id="gift"><h2>개업·이사 선물로 그�
 </ul>
 <p class="muted">걸 곳 사진 한 장, 벽 크기, 예산을 카톡으로 보내 주시면 어울리는 작품을 추려 드려요. 가격은 작품마다 달라 문의로 안내해 드려요.</p>
 </div>
-<div class="side"><p><b>직접 보고 고르기</b></p><p class="muted">2층 M갤러리는 무료로 매일 10:00–18:00 열려 있어요. 1층 멜버른커피하우스에서 커피 한 잔 하며 천천히 고르셔도 좋아요. 건물 지하주차장 2시간 무료.</p></div>
+<div class="side"><p><b>직접 보고 고르기</b></p><p class="muted">2층 M갤러리는 무료로 매일 10:00–20:00 열려 있어요. 1층 멜버른커피하우스에서 커피 한 잔 하며 천천히 고르셔도 좋아요. 건물 지하주차장 2시간 무료.</p></div>
 </div></section>'''
 
 def visit_page():
