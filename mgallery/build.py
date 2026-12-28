@@ -8,6 +8,7 @@ import json, os, html, sys, hashlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from i18n import LANGS, LANG_LABEL, HTML_LANG, OG_LOCALE, UI, ARTIST_T, CV_HEAD, CV_EN, EX_T, WHO_T, WHERE_T
 
+import kimyh as KY
 HERE = os.path.dirname(os.path.abspath(__file__))
 W = json.load(open(os.path.join(HERE, 'works.json'), encoding='utf-8'))
 DIMS = json.load(open(os.path.join(HERE, 'dims.json'), encoding='utf-8'))
@@ -84,7 +85,7 @@ SCHEDULE = [
   dict(who='+고윤지', title='고요하고 또 화려하게', when='2026. 12. 19 – 12. 27', where='2층 M갤러리 · 석사학위 청구전', img='ko-chandelier', show='2026-12-17', start='2026-12-19', end='2026-12-27'),
   dict(who='+천안화랑협회 작가 15인', title='77만원의 감사선물展', when='2026. 12. 21 – 12. 31', where='M갤러리 등 4곳 · 전 작품 77만원(액자 포함, 10호 이하)', img='gift77-poster', show='2026-12-19', start='2026-12-21', end='2026-12-31'),  # 12/21 보도자료 기준(대표님 회장 협회 기획전), 블로그 막혀 홈페이지로
   dict(who='yi', title='이정식 상설전', when='2026. 12. 19 – 12. 29', where='2층 VIP갤러리 · 전속 작가 상설전', img='yi-show-1219', show='2026-12-19', start='2026-12-19', end='2026-12-29'),  # 12/19 대표님 포스터·"김영환전 시작되면 끝"
-  dict(who='+김영환(ZERON KIM)', title='환상적 리얼리즘 展', when='2026. 12. 30 – 2027. 1. 29', where='M갤러리·VIP갤러리 · 초대전 · 오프닝 12/30(수) 16:00', img='kimyh-moonjar', show='2026-12-28', start='2026-12-30', end='2027-01-29',
+  dict(who='+김영환(ZERON KIM)', title='환상적 리얼리즘 展', when='2026. 12. 30 – 2027. 1. 29', where='M갤러리·VIP갤러리 · 초대전 · 오프닝 12/30(수) 16:00', img='kimyh-moonjar', link='zeron-kim.html', show='2026-12-28', start='2026-12-30', end='2027-01-29',
        press=[('충남일보', 'Chungnam Ilbo', 'http://www.chungnamilbo.co.kr/news/articleView.html?idxno=927306'), ('금강일보', 'Geumgang Ilbo', 'https://www.ggilbo.com/news/articleView.html?idxno=1200033')]),  # 12/23 대표님 '가' 언론 보도 2건(12/16 기사)
 ]
 import datetime as _dt
@@ -227,10 +228,13 @@ def sched_card(x, show='2000-01-01'):
     st = T('soon') if TODAY < x['start'] else T('now')
     ph = (f'<div class="ph"><img src="{P()}img/{x["img"]}.jpg" alt="{E(ex_title(x["title"]))}" loading="lazy"></div>' if x['img']
           else f'<div class="ph empty title-card"><span class="tc-k">M GALLERY · 2F</span><b>{E(ex_title(x["title"]))}</b><span class="tc-w">{E(who(x["who"]))}</span><span class="tc-d">{E(x["when"])}</span></div>')
+    if x.get('link'): ph = f'<a href="{x["link"]}">{ph}</a>'
     return (f'<div class="ex-card" data-ex-show="{show}" data-ex-start="{x["start"]}" data-ex-end="{x["end"]}"' + ('' if on else ' hidden') + '>'
             f'{ph}<div class="ex-meta"><span class="st" data-ex-state data-now="{E(T("now"))}" data-soon="{E(T("soon"))}">{E(st)}</span><span class="ar">{E(who(x["who"]))}</span>'
-            f'<span class="ti">{E(ex_title(x["title"]))}</span><span class="dt">{E(x["when"])}<br>{E(ex_where(x["where"]))}</span>{press_line(x)}</div></div>')
+            f'<span class="ti">{E(ex_title(x["title"]))}</span><span class="dt">{E(x["when"])}<br>{E(ex_where(x["where"]))}</span>{press_line(x)}{see_works(x)}</div></div>')
 
+def see_works(x):  # 12/29 대표님: 눌러 들어가면 작품이 바로 보이게
+    return f'<span><a class="btn line" style="margin-top:8px" href="{x["link"]}">{E(KY.T[L]["see"])} →</a></span>' if x.get('link') else ''
 PRESS_L = {'ko': '언론 보도', 'en': 'Press', 'ja': '報道', 'zh': '媒体报道'}
 def press_line(x):
     if not x.get('press'): return ''
@@ -241,7 +245,7 @@ def sched_hero(x):
     on = x['show'] <= TODAY <= x['end']
     st = T('soon') if TODAY < x['start'] else T('now')
     pic = (f'<picture><img src="{P()}img/{x["img"]}.jpg" alt="{E(ex_title(x["title"]))}"></picture>' if x['img'] else '')
-    return (f'<a class="hero{"" if x["img"] else " noimg"}" href="exhibitions.html" data-ex-group="hero" data-ex-show="{x["show"]}" data-ex-start="{x["start"]}" data-ex-end="{x["end"]}"' + ('' if on else ' hidden') + '>'
+    return (f'<a class="hero{"" if x["img"] else " noimg"}" href="{x.get("link", "exhibitions.html")}" data-ex-group="hero" data-ex-show="{x["show"]}" data-ex-start="{x["start"]}" data-ex-end="{x["end"]}"' + ('' if on else ' hidden') + '>'
             f'{pic}<div class="over"><div class="wrap"><span class="state" data-ex-state data-now="{E(T("now"))}" data-soon="{E(T("soon"))}">{E(st)}</span>'
             f'<h1>{E(ex_title(x["title"]))}</h1><span class="when">{E(who(x["who"]))} · {E(x["when"])} · {E(ex_where(x["where"]))}</span></div></div></a>')
 
@@ -285,7 +289,7 @@ def index():
                     for x in SCHEDULE if x['end'] >= TODAY]}
     s = head(T('t_home'), T('d_home'), '', ld=ld)
     any_on = any(x['show'] <= TODAY <= x['end'] for x in SCHEDULE)
-    s += ''.join(sched_hero(x) for x in SCHEDULE)
+    s += ''.join(sched_hero(x) for x in sorted(SCHEDULE, key=lambda x: not x.get('link')))  # 작품 페이지가 있는 초대전을 맨 위로
     s += (f'<a class="hero noimg" href="exhibitions.html" data-ex-fallback="hero"' + (' hidden' if any_on else '') + f'><div class="over"><div class="wrap"><span class="state">M GALLERY</span><h1>{E(T("t_exh"))}</h1><span class="when">{E(T("hours_v"))}</span></div></div></a>')
     s += f'''<div class="wrap">
 <section class="block"><h2>{E(T('exh'))} <a class="more" href="exhibitions.html">{E(T('more'))}</a></h2>
@@ -373,6 +377,32 @@ def artist_page(a):
     s += f'<section class="block"><h2>{E(T("others"))}</h2><div class="names">{"".join(name_card(o) for o in ARTISTS if o["id"] != aid)}</div></section></div>'
     write(f'{aid}.html', s + collect_band() + foot())
 
+def zeron_page():
+    t = KY.T[L]; n_all = len(KY.JARS) + len(KY.LAND) + len(KY.FIG)
+    ld = {"@context": "https://schema.org", "@type": "ExhibitionEvent", "name": f"ZERON KIM(김영환) 「환상적 리얼리즘 展」", "startDate": "2026-12-30", "endDate": KY.END, "isAccessibleForFree": True,
+          "performer": {"@type": "Person", "name": "김영환", "alternateName": "ZERON KIM"}, "image": BASE + "img/zeron-05.jpg",
+          "location": {"@type": "ArtGallery", "name": "신불당아트센터 M갤러리", "address": "충청남도 천안시 서북구 불당34길 3-16 2층"}}
+    s = head(t['title'], t['desc'], KY.PAGE, cur='exhibitions.html', image='img/zeron-05.jpg', ld=ld)
+    s += f'<div class="wrap a-head"><h1>{E(t["name"])}<span>{E(t["second"])}</span></h1><p style="margin-top:10px">{E(t["when"])}</p><p class="faint">{E(t["visit"])}</p><p class="faint" data-ex-show="2026-12-01" data-ex-end="2026-12-30"' + ('' if TODAY <= '2026-12-30' else ' hidden') + f'>{E(t["open"])}</p></div>'
+    groups = [('jar', KY.JARS), ('land', KY.LAND), ('fig', KY.FIG)]
+    s += '<nav class="subnav"><div class="wrap">' + ''.join(f'<a href="#{k}">{E(t[k].split(" · ")[0])} {len(w)}</a>' for k, w in groups) + f'<a href="#about">{E(T("about"))}</a></div></nav><div class="wrap">'
+    def zt(w):
+        no, ko, en, yr, med, size = w; ti = ko if L == 'ko' else en; m = med[0] if L == 'ko' else med[1]
+        src = f'{P()}img/zeron-{no:02d}.jpg'; iw, ih = _I2.open(os.path.join(HERE, 'img', f'zeron-{no:02d}.jpg')).size
+        info = ' · '.join(x for x in (m, size) if x); lab = f'{t["name"]} 「{ti}」 {yr}, {info}' if L != 'en' else f'{t["name"]}, {ti}, {yr}, {info}'
+        cap = f'<span class="t"><i>{E(ti)}</i>, {yr}</span><br><span class="muted">{E(t["name"])} · {E(info)}</span>'
+        return (f'<figure class="tile" style="margin:0"><button class="sq" type="button" data-set="zeron" data-src="{src}" data-alt="{E(lab)}" data-caphtml="{E(cap)}" data-work="{E(lab)}" aria-label="{E(ti)}">'
+                f'<img src="{src}" width="{iw}" height="{ih}" alt="{E(lab)}" loading="lazy"></button><figcaption class="cap"><i>{E(ti)}</i> <span class="y">{yr}</span><br><span class="y">{E(info)}</span></figcaption>'
+                f'<button class="ask" type="button" data-ask="{E(lab)}">{E(T("ask_work"))}</button></figure>')
+    # 대표작 = 달항아리·풍경 → 달항아리 8점 다음에 바로 풍경, 나머지 달항아리는 그 뒤
+    secs = [('jar', KY.JARS[:8], t['jar']), ('land', KY.LAND, t['land']), ('jar2', KY.JARS[8:], t['jar_more']), ('fig', KY.FIG, t['fig'])]
+    for i, (k, w, hd) in enumerate(secs):
+        s += f'<section class="block" id="{k}" style="scroll-margin-top:140px"><div class="viewbar"><h2>{E(hd)}</h2>' + (f'<span class="faint">{E(T("tap"))}</span>' if i == 0 else '') + '</div><div class="tiles">' + ''.join(zt(x) for x in w) + '</div></section>'
+    x = next(x for x in SCHEDULE if x.get('link') == KY.PAGE)
+    s += f'<p class="faint">{E(t["note"])}</p>'
+    s += f'<section class="about" id="about" style="scroll-margin-top:140px"><div style="display:grid;gap:14px">' + ''.join(f'<p>{E(q)}</p>' for q in t['intro']) + f'</div><div class="side">{press_line(x)}<div class="btns"><button class="btn" type="button" data-ask="{E(t["name"])}">{E(T("ask_artist"))}</button><a class="btn line" href="visit.html">{E(t["how"])}</a></div></div></section></div>'
+    write(KY.PAGE, s + collect_band() + foot())
+
 def buy_page():
     s = head(f"{T('t_buy')} | {T('t_suffix')}", T('d_buy'), 'buy.html', cur='buy.html')
     steps = ''.join(f'<li><time>{E(a)}</time><span>{E(b)}</span></li>' for a, b in T('steps'))
@@ -427,7 +457,7 @@ def visit_page():
     s += f'<div class="wrap" style="padding-top:24px"><img src="{P()}img/install-wide.jpg" alt="{E(T("sub"))}" style="width:100%"></div>'
     write('visit.html', s + visit_block() + foot())
 
-PAGES = ['', 'artists.html', 'exhibitions.html', 'exhibitions-past.html', 'buy.html', 'visit.html'] + [f'{a["id"]}.html' for a in ARTISTS]
+PAGES = ['', 'artists.html', 'exhibitions.html', 'exhibitions-past.html', 'buy.html', 'visit.html', KY.PAGE] + [f'{a["id"]}.html' for a in ARTISTS]
 
 def sitemap():
     x = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -440,7 +470,7 @@ def build_lang(lg):
     L = lg
     OUT = HERE if lg == 'ko' else os.path.join(HERE, lg)
     os.makedirs(OUT, exist_ok=True)
-    index(); artists_page(); exhibitions_pages(); buy_page(); visit_page()
+    index(); artists_page(); exhibitions_pages(); buy_page(); visit_page(); zeron_page()
     for a in ARTISTS: artist_page(a)
 
 if __name__ == '__main__':
