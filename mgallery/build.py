@@ -85,7 +85,7 @@ SCHEDULE = [
   dict(who='+고윤지', title='고요하고 또 화려하게', when='2026. 12. 19 – 12. 27', where='2층 M갤러리 · 석사학위 청구전', img='ko-chandelier', show='2026-12-17', start='2026-12-19', end='2026-12-27'),
   dict(who='+천안화랑협회 작가 15인', title='77만원의 감사선물展', when='2026. 12. 21 – 12. 31', where='M갤러리 등 4곳 · 전 작품 77만원(액자 포함, 10호 이하)', img='gift77-poster', show='2026-12-19', start='2026-12-21', end='2026-12-31'),  # 12/21 보도자료 기준(대표님 회장 협회 기획전), 블로그 막혀 홈페이지로
   dict(who='yi', title='이정식 상설전', when='2026. 12. 19 – 12. 29', where='2층 VIP갤러리 · 전속 작가 상설전', img='yi-show-1219', show='2026-12-19', start='2026-12-19', end='2026-12-29'),  # 12/19 대표님 포스터·"김영환전 시작되면 끝"
-  dict(who='+김영환(ZERON KIM)', title='환상적 리얼리즘 展', when='2026. 12. 30 – 2027. 1. 29', where='M갤러리·VIP갤러리 · 초대전 · 오프닝 12/30(수) 16:00', img='kimyh-moonjar', link='zeron-kim.html', show='2026-12-28', start='2026-12-30', end='2027-01-29',
+  dict(who='+김영환(ZERON KIM)', title='환상적 리얼리즘 展', when='2026. 12. 30 – 2027. 1. 29', where='M갤러리·VIP갤러리 · 초대전 · 오프닝 1/4(월)', img='kimyh-moonjar', link='zeron-kim.html', show='2026-12-28', start='2026-12-30', end='2027-01-29',
        press=[('충남일보', 'Chungnam Ilbo', 'http://www.chungnamilbo.co.kr/news/articleView.html?idxno=927306'), ('금강일보', 'Geumgang Ilbo', 'https://www.ggilbo.com/news/articleView.html?idxno=1200033')]),  # 12/23 대표님 '가' 언론 보도 2건(12/16 기사)
 ]
 import datetime as _dt
@@ -393,7 +393,7 @@ def zeron_page():
           "performer": {"@type": "Person", "name": "김영환", "alternateName": "ZERON KIM"}, "image": BASE + "img/zeron-05.jpg",
           "location": {"@type": "ArtGallery", "name": "신불당아트센터 M갤러리", "address": "충청남도 천안시 서북구 불당34길 3-16 2층"}}
     s = head(t['title'], t['desc'], KY.PAGE, cur='exhibitions.html', image='img/zeron-05.jpg', ld=ld)
-    s += f'<div class="wrap a-head"><h1>{E(t["name"])}<span>{E(t["second"])}</span></h1><p style="margin-top:10px">{E(t["when"])}</p><p class="faint">{E(t["visit"])}</p><p class="faint" data-ex-show="2026-12-01" data-ex-end="2026-12-30"' + ('' if TODAY <= '2026-12-30' else ' hidden') + f'>{E(t["open"])}</p></div>'
+    s += f'<div class="wrap a-head"><h1>{E(t["name"])}<span>{E(t["second"])}</span></h1><p style="margin-top:10px">{E(t["when"])}</p><p class="faint">{E(t["visit"])}</p><p class="faint" data-ex-show="2026-12-01" data-ex-end="2027-01-04"' + ('' if TODAY <= '2027-01-04' else ' hidden') + f'>{E(t["open"])}</p></div>'
     groups = [('jar', KY.JARS), ('land', KY.LAND), ('fig', KY.FIG)]
     s += '<nav class="subnav"><div class="wrap">' + ''.join(f'<a href="#{k}">{E(t[k].split(" · ")[0])} {len(w)}</a>' for k, w in groups) + f'<a href="#about">{E(T("about"))}</a></div></nav><div class="wrap">'
     def zt(w):
