@@ -287,11 +287,21 @@ def index():
           "event": [{"@type": "ExhibitionEvent", "name": f"{who(x['who'])} 「{x['title']}」", "startDate": x['start'], "endDate": x['end'],
                      "eventStatus": "https://schema.org/EventScheduled", "location": {"@type": "ArtGallery", "name": "신불당아트센터 M갤러리", "address": "충청남도 천안시 서북구 불당34길 3-16 2층"}}
                     for x in SCHEDULE if x['end'] >= TODAY]}
+    ans = ''
+    if L == 'ko':  # 손님 질문 바로 답 칸(12/29, shinbuldang-aeo 스킬). 화면 글과 이름표가 같아야 한다
+        soon = [x for x in SCHEDULE if x['end'] >= TODAY]
+        qa = [('천안에서 무료로 볼 수 있는 갤러리가 있나요?', '신불당아트센터 M갤러리입니다. 천안시 서북구 불당34길 3-16 신불당아트센터 2층에 있고, 매일 오전 10시부터 오후 8시까지 무료로 볼 수 있습니다. 지하주차장은 2시간 무료입니다.')]
+        if soon: qa.append(('지금과 다음 전시는 무엇인가요?', ' '.join(f"{who(x['who'])} 「{x['title']}」 {x['when']}." for x in soon)))
+        qa += [('작품을 살 수 있나요?', '네. 전시 작품과 전속 작가 작품을 구매하실 수 있습니다. 전화 1533-8771이나 카카오톡 채널 신불당M갤러리로 물어봐 주세요.'),
+               ('갤러리 대관도 되나요?', '네. M갤러리 전관은 하루 19만 원이고 7일 이상부터 대관합니다(부가세 별도). 날짜는 1533-8771로 문의해 주세요.')]
+        ld = {"@context": "https://schema.org", "@graph": [{k: v for k, v in ld.items() if k != '@context'}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}]}
+        ans = '<section class="block" id="qa"><h2>자주 묻는 질문</h2>' + ''.join(f'<h3 style="margin:18px 0 4px;font-size:1.05rem;word-break:keep-all">{E(q)}</h3><p class="muted" style="word-break:keep-all">{E(a)}</p>' for q, a in qa) + '<p class="faint" style="margin-top:14px">2026년 12월 29일 기준</p></section>'
     s = head(T('t_home'), T('d_home'), '', ld=ld)
     any_on = any(x['show'] <= TODAY <= x['end'] for x in SCHEDULE)
     s += ''.join(sched_hero(x) for x in sorted(SCHEDULE, key=lambda x: not x.get('link')))  # 작품 페이지가 있는 초대전을 맨 위로
     s += (f'<a class="hero noimg" href="exhibitions.html" data-ex-fallback="hero"' + (' hidden' if any_on else '') + f'><div class="over"><div class="wrap"><span class="state">M GALLERY</span><h1>{E(T("t_exh"))}</h1><span class="when">{E(T("hours_v"))}</span></div></div></a>')
     s += f'''<div class="wrap">
+{ans}
 <section class="block"><h2>{E(T('exh'))} <a class="more" href="exhibitions.html">{E(T('more'))}</a></h2>
 <div class="ex-grid">{''.join(sched_card(x) for x in SCHEDULE)}</div></section>
 <section class="block"><h2>{E(T('artists'))} <a class="more" href="artists.html">{E(T('more'))}</a></h2>
