@@ -408,6 +408,8 @@ def zeron_page():
     secs = [('jar', KY.JARS[:8], t['jar']), ('land', KY.LAND, t['land']), ('jar2', KY.JARS[8:], t['jar_more']), ('fig', KY.FIG, t['fig'])]
     for i, (k, w, hd) in enumerate(secs):
         s += f'<section class="block" id="{k}" style="scroll-margin-top:140px"><div class="viewbar"><h2>{E(hd)}</h2>' + (f'<span class="faint">{E(T("tap"))}</span>' if i == 0 else '') + '</div><div class="tiles">' + ''.join(zt(x) for x in w) + '</div></section>'
+    # 12/30 드라이브 '전시 사진'(직원 촬영) 중 사람 없는 전경 4장 — 작품 사진이라 보정 없이 원본
+    s += f'<section class="block" id="view"><h2>{E(T("scene"))}</h2><div class="strip">' + ''.join(f'<a href="{P()}img/zeron-view-{i}.jpg" target="_blank" rel="noopener"><img src="{P()}img/zeron-view-{i}.jpg" alt="{E(t["name"])} · {E(T("scene"))}" loading="lazy"></a>' for i in range(1, 5)) + '</div></section>'
     x = next(x for x in SCHEDULE if x.get('link') == KY.PAGE)
     s += f'<p class="faint">{E(t["note"])}</p>'
     s += f'<section class="about" id="about" style="scroll-margin-top:140px"><div style="display:grid;gap:14px">' + ''.join(f'<p>{E(q)}</p>' for q in t['intro']) + f'</div><div class="side">{press_line(x)}<div class="btns"><button class="btn" type="button" data-ask="{E(t["name"])}">{E(T("ask_artist"))}</button><a class="btn line" href="visit.html">{E(t["how"])}</a></div></div></section></div>'
