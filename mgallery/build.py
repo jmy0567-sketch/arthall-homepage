@@ -282,8 +282,8 @@ def write(name, s): open(os.path.join(OUT, name), 'w', encoding='utf-8').write(s
 def index():
     ld = {"@context": "https://schema.org", "@type": "ArtGallery", "name": "신불당아트센터 M갤러리", "alternateName": "M Gallery at Shinbuldang Art Center",
           "url": BASE, "telephone": "1533-8771", "isAccessibleForFree": True, "openingHours": "Mo-Su 10:00-20:00",
-          "address": {"@type": "PostalAddress", "streetAddress": "불당34길 3-16 2층", "addressLocality": "천안시 서북구", "addressRegion": "충청남도", "addressCountry": "KR"},
-          "sameAs": [KAKAO, "https://www.instagram.com/shinbuldang_artcenter/", ARTSY_GAL],
+          "address": {"@type": "PostalAddress", "streetAddress": "불당34길 3-16", "addressLocality": "천안시 서북구", "addressRegion": "충청남도", "addressCountry": "KR"},
+          "sameAs": ["https://m.place.naver.com/place/1736034520", KAKAO, "https://www.instagram.com/shinbuldang_artcenter/", ARTSY_GAL],
           "event": [{"@type": "ExhibitionEvent", "name": f"{who(x['who'])} 「{x['title']}」", "startDate": x['start'], "endDate": x['end'],
                      "eventStatus": "https://schema.org/EventScheduled", "location": {"@type": "ArtGallery", "name": "신불당아트센터 M갤러리", "address": "충청남도 천안시 서북구 불당34길 3-16 2층"}}
                     for x in SCHEDULE if x['end'] >= TODAY]}
@@ -291,6 +291,7 @@ def index():
     if L == 'ko':  # 손님 질문 바로 답 칸(12/29, shinbuldang-aeo 스킬). 화면 글과 이름표가 같아야 한다
         soon = [x for x in SCHEDULE if x['end'] >= TODAY]
         qa = [('천안에서 무료로 볼 수 있는 갤러리가 있나요?', '신불당아트센터 M갤러리입니다. 천안시 서북구 불당34길 3-16 신불당아트센터 2층에 있고, 매일 오전 10시부터 오후 8시까지 무료로 볼 수 있습니다. 지하주차장은 2시간 무료입니다.')]
+        qa.append(('1층에 공연이나 행사가 있는 날에도 전시를 볼 수 있나요?', '네. 1층에 공연이나 대관 행사가 있는 날에도 2층 전시는 같은 시간에 보실 수 있습니다. 못 들어가시는 날이 생기면 이 홈페이지에 미리 적어 두겠습니다.'))  # 12/31 대표님 '가'(작업표 290)
         if soon: qa.append(('지금과 다음 전시는 무엇인가요?', ' '.join(f"{who(x['who'])} 「{x['title']}」 {x['when']}." for x in soon)))
         qa += [('작품을 살 수 있나요?', '네. 전시 작품과 전속 작가 작품을 구매하실 수 있습니다. 전화 1533-8771이나 카카오톡 채널 신불당M갤러리로 물어봐 주세요.'),
                ('갤러리 대관도 되나요?', '네. M갤러리 전관은 하루 19만 원이고 7일 이상부터 대관합니다(부가세 별도). 날짜는 1533-8771로 문의해 주세요.')]
