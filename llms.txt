@@ -39,7 +39,7 @@
 - [회식·워크숍·모임 장소 고르기](https://jmy0567-sketch.github.io/arthall-homepage/gathering.html): 인원·행사별로 3층 세미나실·5층 이벤트홀·1층 아트홀 중 맞는 곳, 1부 무대+2부 뷔페 대관료, 대관 사례
 - [송년회·신년회 대관](https://jmy0567-sketch.github.io/arthall-homepage/yearend.html)
 - [세미나실·이벤트홀](https://jmy0567-sketch.github.io/arthall-homepage/seminar.html)
-- [연주회·학원 발표회](https://jmy0567-sketch.github.io/arthall-homepage/recital.html): 학원 발표회·졸업연주회·독주회(2시간 이내 60만 원)·성인 동호회·합창단·보컬 학원, 피아노·LED·녹화 합계 95만 원(기본 4시간, 부가세 별도), 연주회 준비 순서, 답사 때 볼 것
+- [연주회·학원 발표회](https://jmy0567-sketch.github.io/arthall-homepage/recital.html): 학원 발표회·졸업연주회·독주회(2시간 이내 60만 원)·성인 동호회·합창단·보컬 학원, 피아노·LED·녹화 합계 95만 원(기본 4시간, 부가세 별도), 연주회 준비 순서, 답사 때 볼 것, 피아노 조율은 필요할 때(조율비 별도, 직접 조율사 가능), 음향 봐주는 사람 있음, 무대 약 20평(합창 20명쯤), 보면대 5개, 외부 사진·영상 기사 가능, 포스터 제작 도움, 예약금 대관료의 10%(2027년 1월 2일 대표 확인)
 - [돌잔치·가족 행사](https://jmy0567-sketch.github.io/arthall-homepage/family.html)
 - [멜버른커피하우스](https://jmy0567-sketch.github.io/arthall-homepage/cafe.html)
 - [천안 실내 데이트·가볼만한곳](https://jmy0567-sketch.github.io/arthall-homepage/date.html)
