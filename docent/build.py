@@ -125,9 +125,9 @@ def index():
     h = HEAD.format(canon="https://jmy0567-sketch.github.io/arthall-homepage/docent/", title="오디오 도슨트 · 신불당아트센터", desc="작품 설명을 목소리로 들어 보세요.",
                     og="https://jmy0567-sketch.github.io/arthall-homepage/assets/img/" + S["om"]["img"][0], css=CSS)
     h += '<div class="brand">신불당아트센터 · 오디오 도슨트</div><h1>작품 설명,<br>귀로 들어 보세요</h1>'
-    h += '<div class="meta">듣고 싶은 전시를 누르세요. 한 편에 1분 안쪽이에요.</div>'
+    h += '<div class="meta"><b>지난 전시 해설(2026년 11월)</b> · 듣고 싶은 전시를 누르세요. 한 편에 1분 안쪽이에요.</div>'
     h += '<div class="list">' + "".join(
-        f'<a href="{k}.html"><img src="{IMG}{S[k]["img"][0]}" alt=""><div><b>{S[k]["artist"]} 「{S[k]["title"]}」</b><span>{S[k]["place"]}</span></div></a>'
+        f'<a href="{k}.html"><img src="{IMG}{S[k]["img"][0]}" alt=""><div><b>{S[k]["artist"]} 「{S[k]["title"]}」</b><span>{S[k]["place"]}{(" · " + S[k]["period"]) if S[k]["period"] else ""}</span></div></a>'
         for k in ORDER) + "</div>"
     h += TAIL
     open(os.path.join(D, "index.html"), "w", encoding="utf-8").write(h)

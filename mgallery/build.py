@@ -81,11 +81,11 @@ A = {a['id']: a for a in ARTISTS}
 # 날짜로 자동 전환: 빌드한 날 기준으로 글을 만들고, 페이지 안 ../assets/live.js가 매일 한국 시간으로 다시 고른다.
 #   show = 첫 화면에 나오기 시작하는 날, start = 개막(전이면 '예정'), end = 마지막 날(다음 날 지난 전시로)
 SCHEDULE = [
-  dict(who='+상명대 C&K Photoacademy', title='AURA', when='2026. 12. 10 – 12. 16', where='2층 M갤러리 · 무료 관람 · 10:00–20:00', img='aura-1211', show='2026-12-01', start='2026-12-10', end='2026-12-16'),
+  dict(who='+상명대 C&K Photoacademy', title='AURA', when='2026. 12. 10 – 12. 16', where='2층 M갤러리 · 무료 관람', img='aura-1211', show='2026-12-01', start='2026-12-10', end='2026-12-16'),
   dict(who='+고윤지', title='고요하고 또 화려하게', when='2026. 12. 19 – 12. 27', where='2층 M갤러리 · 석사학위 청구전', img='ko-chandelier', show='2026-12-17', start='2026-12-19', end='2026-12-27'),
   dict(who='+천안화랑협회 작가 15인', title='77만원의 감사선물展', when='2026. 12. 21 – 12. 31', where='M갤러리 등 4곳 · 전 작품 77만원(액자 포함, 10호 이하)', img='gift77-poster', show='2026-12-19', start='2026-12-21', end='2026-12-31'),  # 12/21 보도자료 기준(대표님 회장 협회 기획전), 블로그 막혀 홈페이지로
   dict(who='yi', title='이정식 상설전', when='2026. 12. 19 – 12. 29', where='2층 VIP갤러리 · 전속 작가 상설전', img='yi-show-1219', show='2026-12-19', start='2026-12-19', end='2026-12-29'),  # 12/19 대표님 포스터·"김영환전 시작되면 끝"
-  dict(who='+김영환(ZERON KIM)', title='환상적 리얼리즘 展', when='2026. 12. 30 – 2027. 1. 29', where='M갤러리·VIP갤러리 · 초대전 · 오프닝 1/4(월) 14:00', img='kimyh-moonjar', link='zeron-kim.html', opening='2027년 1월 4일(월) 오후 2시', show='2026-12-28', start='2026-12-30', end='2027-01-29',
+  dict(who='+김영환(ZERON KIM)', title='환상적 리얼리즘 展', when='2026. 12. 30 – 2027. 1. 29', where='M갤러리·VIP갤러리 · 초대전 · 오프닝 1/4(월) 14:00', place='2층 M갤러리·VIP갤러리', img='kimyh-moonjar', link='zeron-kim.html', opening='2027년 1월 4일(월) 오후 2시', show='2026-12-28', start='2026-12-30', end='2027-01-29',
        press=[('충남일보', 'Chungnam Ilbo', 'http://www.chungnamilbo.co.kr/news/articleView.html?idxno=927306'), ('금강일보', 'Geumgang Ilbo', 'https://www.ggilbo.com/news/articleView.html?idxno=1200033')]),  # 12/23 대표님 '가' 언론 보도 2건(12/16 기사)
 ]
 import datetime as _dt
@@ -112,7 +112,7 @@ STRIP = ['install-room', 'install-merge3', 'install-fists', 'install-pastel']
 GUEST = {'고영환': {'ko': '고영환', 'en': 'Ko Younghwan', 'ja': 'コ・ヨンファン', 'zh': 'Ko Younghwan'},
          '상명대 C&K Photoacademy': {'ko': '상명대 C&K Photoacademy', 'en': 'Sangmyung Univ. C&K Photoacademy', 'ja': '祥明大学 C&K Photoacademy', 'zh': '祥明大学 C&K Photoacademy'},
          '고윤지': {'ko': '고윤지', 'en': '고윤지 (Ko Yunji)', 'ja': '고윤지', 'zh': '고윤지'},
-         '김영환(ZERON KIM)': {'ko': '김영환(ZERON KIM)', 'en': 'ZERON KIM', 'ja': 'ZERON KIM（キム・ヨンファン）', 'zh': 'ZERON KIM（金永焕）'},
+         '김영환(ZERON KIM)': {'ko': '김영환(ZERON KIM)', 'en': 'ZERON KIM', 'ja': 'ZERON KIM（キム・ヨンファン）', 'zh': 'ZERON KIM'},
          '천안화랑협회 작가 15인': {'ko': '천안화랑협회 작가 15인', 'en': 'Cheonan Gallery Association · 15 artists', 'ja': '天安画廊協会 · 作家15人', 'zh': '天安画廊协会 · 15位艺术家'}}
 
 # ---- 언어별 도우미 (build_lang에서 L을 바꾼다) ----
@@ -297,7 +297,7 @@ def index():
         for x in soon:
             if x.get('link'):
                 qa.append((f"{who(x['who'])} 전시는 어디서, 언제까지 하나요?", f"{who(x['who'])}의 「{x['title']}」은 {KDATE(x['start'])}부터 {KDATE(x['end'])}까지 M갤러리·VIP갤러리에서 열리는 초대전입니다. M갤러리는 천안시 서북구 불당34길 3-16 신불당아트센터 2층에 있습니다. 매일 오전 10시부터 오후 8시까지 무료로 관람할 수 있고, 지하주차장은 2시간 무료입니다." + (f" 오프닝은 {x['opening']}입니다." if x.get('opening') else '') + " 작품 문의는 1533-8771이나 카카오톡 채널 신불당M갤러리로 해 주세요."))
-        if soon: qa.append(('지금과 다음 전시는 무엇인가요?' if any(TODAY < x['start'] for x in soon) else '지금 하는 전시는 무엇인가요?', ' '.join(f"{who(x['who'])} 「{x['title']}」 {x['when']}." for x in soon)))
+        if soon: qa.append(('지금과 다음 전시는 무엇인가요?' if any(TODAY < x['start'] for x in soon) else '지금 하는 전시는 무엇인가요?', ' '.join(f"{who(x['who'])} 「{x['title']}」 {x['when']}, 신불당아트센터 {x.get('place', '2층 M갤러리')}." for x in soon) + ' 무료로 관람할 수 있고, 매일 오전 10시부터 오후 8시(10:00–20:00)까지 엽니다.'))
         qa += [('작품을 살 수 있나요?', '네. 전시 작품과 전속 작가 작품을 구매하실 수 있습니다. 전화 1533-8771이나 카카오톡 채널 신불당M갤러리로 물어봐 주세요.'),
                ('갤러리 대관도 되나요?', '네. M갤러리 전관은 하루 19만 원이고 7일 이상부터 대관합니다(부가세 별도). 날짜는 1533-8771로 문의해 주세요.')]
         ld = {"@context": "https://schema.org", "@graph": [{k: v for k, v in ld.items() if k != '@context'}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}]}
