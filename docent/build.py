@@ -44,6 +44,7 @@ footer{font-size:12px;color:var(--sub);margin-top:32px;text-align:center}
 HEAD = """<!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">
+<link rel="canonical" href="{canon}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
 <meta property="og:title" content="{title}"><meta property="og:image" content="{og}">
 <style>{css}</style></head><body><div class="wrap">"""
@@ -91,7 +92,7 @@ def page(k):
     title = f'{v["artist"]} 「{v["title"]}」 오디오 도슨트 · 신불당아트센터'
     desc = v["lines"][0]
     og = "https://jmy0567-sketch.github.io/arthall-homepage/assets/img/" + v["img"][0]
-    h = HEAD.format(title=html.escape(title), desc=html.escape(desc), og=og, css=CSS)
+    h = HEAD.format(title=html.escape(title), desc=html.escape(desc), og=og, css=CSS, canon="https://jmy0567-sketch.github.io/arthall-homepage/docent/"+k+".html")
     h += '<div class="brand">신불당아트센터 · 오디오 도슨트</div>'
     h += f'<h1>{v["artist"]}<br>「{v["title"]}」</h1>'
     if v["title_en"]:
@@ -121,7 +122,7 @@ def page(k):
 
 
 def index():
-    h = HEAD.format(title="오디오 도슨트 · 신불당아트센터", desc="작품 설명을 목소리로 들어 보세요.",
+    h = HEAD.format(canon="https://jmy0567-sketch.github.io/arthall-homepage/docent/", title="오디오 도슨트 · 신불당아트센터", desc="작품 설명을 목소리로 들어 보세요.",
                     og="https://jmy0567-sketch.github.io/arthall-homepage/assets/img/" + S["om"]["img"][0], css=CSS)
     h += '<div class="brand">신불당아트센터 · 오디오 도슨트</div><h1>작품 설명,<br>귀로 들어 보세요</h1>'
     h += '<div class="meta">듣고 싶은 전시를 누르세요. 한 편에 1분 안쪽이에요.</div>'
