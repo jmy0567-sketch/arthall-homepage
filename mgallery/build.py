@@ -85,11 +85,13 @@ SCHEDULE = [
   dict(who='+고윤지', title='고요하고 또 화려하게', when='2026. 12. 19 – 12. 27', where='2층 M갤러리 · 석사학위 청구전', img='ko-chandelier', show='2026-12-17', start='2026-12-19', end='2026-12-27'),
   dict(who='+천안화랑협회 작가 15인', title='77만원의 감사선물展', when='2026. 12. 21 – 12. 31', where='M갤러리 등 4곳 · 전 작품 77만원(액자 포함, 10호 이하)', img='gift77-poster', show='2026-12-19', start='2026-12-21', end='2026-12-31'),  # 12/21 보도자료 기준(대표님 회장 협회 기획전), 블로그 막혀 홈페이지로
   dict(who='yi', title='이정식 상설전', when='2026. 12. 19 – 12. 29', where='2층 VIP갤러리 · 전속 작가 상설전', img='yi-show-1219', show='2026-12-19', start='2026-12-19', end='2026-12-29'),  # 12/19 대표님 포스터·"김영환전 시작되면 끝"
-  dict(who='+김영환(ZERON KIM)', title='환상적 리얼리즘 展', when='2026. 12. 30 – 2027. 1. 29', where='M갤러리·VIP갤러리 · 초대전 · 오프닝 1/4(월) 14:00', img='kimyh-moonjar', link='zeron-kim.html', show='2026-12-28', start='2026-12-30', end='2027-01-29',
+  dict(who='+김영환(ZERON KIM)', title='환상적 리얼리즘 展', when='2026. 12. 30 – 2027. 1. 29', where='M갤러리·VIP갤러리 · 초대전 · 오프닝 1/4(월) 14:00', img='kimyh-moonjar', link='zeron-kim.html', opening='2027년 1월 4일(월) 오후 2시', show='2026-12-28', start='2026-12-30', end='2027-01-29',
        press=[('충남일보', 'Chungnam Ilbo', 'http://www.chungnamilbo.co.kr/news/articleView.html?idxno=927306'), ('금강일보', 'Geumgang Ilbo', 'https://www.ggilbo.com/news/articleView.html?idxno=1200033')]),  # 12/23 대표님 '가' 언론 보도 2건(12/16 기사)
 ]
 import datetime as _dt
 TODAY = (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(hours=9)).strftime('%Y-%m-%d')
+def KDATE(d): y, m, dd = d.split('-'); return f'{int(y)}년 {int(m)}월 {int(dd)}일'
+def LIVE(): return [x for x in SCHEDULE if x['end'] >= TODAY]  # 1/1 AEO: 끝난 전시 글이 '지금 전시 중'으로 남지 않게(숨김 글도 AI가 읽음)
 def _next_day(d): return (_dt.date.fromisoformat(d) + _dt.timedelta(days=1)).isoformat()
 EXHIBITIONS = [
   ('past', '+고영환', '공존의 삶', '2026. 11. 13 – 11. 19', 'M갤러리', [], None, None),
@@ -292,19 +294,22 @@ def index():
         soon = [x for x in SCHEDULE if x['end'] >= TODAY]
         qa = [('천안에서 무료로 볼 수 있는 갤러리가 있나요?', '신불당아트센터 M갤러리입니다. 천안시 서북구 불당34길 3-16 신불당아트센터 2층에 있고, 매일 오전 10시부터 오후 8시까지 무료로 볼 수 있습니다. 지하주차장은 2시간 무료입니다.')]
         qa.append(('1층에 공연이나 행사가 있는 날에도 전시를 볼 수 있나요?', '네. 1층에 공연이나 대관 행사가 있는 날에도 2층 전시는 같은 시간에 보실 수 있습니다. 못 들어가시는 날이 생기면 이 홈페이지에 미리 적어 두겠습니다.'))  # 12/31 대표님 '가'(작업표 290)
-        if soon: qa.append(('지금과 다음 전시는 무엇인가요?', ' '.join(f"{who(x['who'])} 「{x['title']}」 {x['when']}." for x in soon)))
+        for x in soon:
+            if x.get('link'):
+                qa.append((f"{who(x['who'])} 전시는 어디서, 언제까지 하나요?", f"{who(x['who'])}의 「{x['title']}」은 {KDATE(x['start'])}부터 {KDATE(x['end'])}까지 M갤러리·VIP갤러리에서 열리는 초대전입니다. M갤러리는 천안시 서북구 불당34길 3-16 신불당아트센터 2층에 있습니다. 매일 오전 10시부터 오후 8시까지 무료로 관람할 수 있고, 지하주차장은 2시간 무료입니다." + (f" 오프닝은 {x['opening']}입니다." if x.get('opening') else '') + " 작품 문의는 1533-8771이나 카카오톡 채널 신불당M갤러리로 해 주세요."))
+        if soon: qa.append(('지금과 다음 전시는 무엇인가요?' if any(TODAY < x['start'] for x in soon) else '지금 하는 전시는 무엇인가요?', ' '.join(f"{who(x['who'])} 「{x['title']}」 {x['when']}." for x in soon)))
         qa += [('작품을 살 수 있나요?', '네. 전시 작품과 전속 작가 작품을 구매하실 수 있습니다. 전화 1533-8771이나 카카오톡 채널 신불당M갤러리로 물어봐 주세요.'),
                ('갤러리 대관도 되나요?', '네. M갤러리 전관은 하루 19만 원이고 7일 이상부터 대관합니다(부가세 별도). 날짜는 1533-8771로 문의해 주세요.')]
         ld = {"@context": "https://schema.org", "@graph": [{k: v for k, v in ld.items() if k != '@context'}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}]}
-        ans = '<section class="block" id="qa"><h2>자주 묻는 질문</h2>' + ''.join(f'<h3 style="margin:18px 0 4px;font-size:1.05rem;word-break:keep-all">{E(q)}</h3><p class="muted" style="word-break:keep-all">{E(a)}</p>' for q, a in qa) + '<p class="faint" style="margin-top:14px">2026년 12월 29일 기준</p></section>'
+        ans = '<section class="block" id="qa"><h2>자주 묻는 질문</h2>' + ''.join(f'<h3 style="margin:18px 0 4px;font-size:1.05rem;word-break:keep-all">{E(q)}</h3><p class="muted" style="word-break:keep-all">{E(a)}</p>' for q, a in qa) + '<p class="faint" style="margin-top:14px">2027년 1월 1일 기준</p></section>'
     s = head(T('t_home'), T('d_home'), '', ld=ld)
     any_on = any(x['show'] <= TODAY <= x['end'] for x in SCHEDULE)
-    s += ''.join(sched_hero(x) for x in sorted(SCHEDULE, key=lambda x: not x.get('link')))  # 작품 페이지가 있는 초대전을 맨 위로
+    s += ''.join(sched_hero(x) for x in sorted(LIVE(), key=lambda x: not x.get('link')))  # 작품 페이지가 있는 초대전을 맨 위로
     s += (f'<a class="hero noimg" href="exhibitions.html" data-ex-fallback="hero"' + (' hidden' if any_on else '') + f'><div class="over"><div class="wrap"><span class="state">M GALLERY</span><h1>{E(T("t_exh"))}</h1><span class="when">{E(T("hours_v"))}</span></div></div></a>')
     s += f'''<div class="wrap">
 {ans}
 <section class="block"><h2>{E(T('exh'))} <a class="more" href="exhibitions.html">{E(T('more'))}</a></h2>
-<div class="ex-grid">{''.join(sched_card(x) for x in SCHEDULE)}</div></section>
+<div class="ex-grid">{''.join(sched_card(x) for x in LIVE())}</div></section>
 <section class="block"><h2>{E(T('artists'))} <a class="more" href="artists.html">{E(T('more'))}</a></h2>
 <div class="names">{''.join(name_card(a) for a in ARTISTS)}</div></section>
 <section class="block"><h2>{E(T('scene'))} <a class="more" href="https://www.instagram.com/shinbuldang_artcenter/" target="_blank" rel="noopener">{E(T('insta'))}</a></h2>
@@ -327,7 +332,7 @@ def exhibitions_pages():
                 f'<a href="exhibitions-past.html"' + (' aria-current="page"' if c == 2 else '') + f'>{E(T("tab_past"))}</a></nav>')
     s = head(f"{T('t_exh')} | {T('t_suffix')}", T('d_exh'), 'exhibitions.html', cur='exhibitions.html')
     s += f'<div class="wrap a-head"><h1>{E(T('t_exh'))}</h1></div>'
-    s += f'<div class="wrap">{tabs(1)}<div class="ex-grid">{"".join(sched_card(x) for x in SCHEDULE)}{"".join(ex_card(x) for x in cur)}</div></div>'
+    s += f'<div class="wrap">{tabs(1)}<div class="ex-grid">{"".join(sched_card(x) for x in LIVE())}{"".join(ex_card(x) for x in cur)}</div></div>'
     write('exhibitions.html', s + foot())
     s = head(f"{T('t_past')} | {T('t_suffix')}", T('d_past'), 'exhibitions-past.html', cur='exhibitions.html')
     srows = ''.join(f'<li data-ex-show="{_next_day(x["end"])}" data-ex-end="9999-12-31"' + ('' if TODAY > x['end'] else ' hidden') + f'><time>{E(x["when"])}</time><span>{E(who(x["who"]))} · {E(ex_title(x["title"]))} <span class="faint">{E(ex_where(x["where"]))}</span></span></li>' for x in reversed(SCHEDULE))
