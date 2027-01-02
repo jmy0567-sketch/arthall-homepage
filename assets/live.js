@@ -2,9 +2,9 @@
    1) 날짜 따라 '지금 전시'를 바꿈: data-ex-show(보이기 시작) ~ data-ex-end(끝) 사이에만 보이고,
       data-ex-start(개막) 전이면 [data-ex-state]에 data-soon 글자, 개막 뒤면 data-now 글자.
       같은 data-ex-group 안에서 보이는 것이 없으면 data-ex-fallback="그룹"이 보임. 날짜는 한국 시간.
-   2) 전화(tel:)·카카오톡·네이버 톡톡·네이버 예약 누름을 네이버 애널리틱스에 남김:
-      주소 끝에 ?nt_tap=종류 를 잠깐 붙여 wcs_do()로 한 번 더 보내고 바로 원래 주소로 되돌림.
-      애널리틱스 '페이지' 보고서에서 ...?nt_tap=tel / kakao / talk / naverbooking 으로 셈. */
+   2) 전화(tel:)·카카오톡·네이버 톡톡·네이버 예약 누름을 네이버 애널리틱스 이벤트로 남김(1/2 바꿈):
+      wcs.event('Center', tel|kakao|talk|naverbooking) → 애널리틱스 > 이벤트 메뉴에서 셈.
+      (예전 ?nt_tap= 주소 꼬리표 방식은 애널리틱스가 꼬리표를 지워 0건이었음, 드림 사이트는 12/21에 먼저 바꿈) */
 (function () {
   var today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
   var shown = {};
@@ -36,13 +36,7 @@
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
     if (!a) return;
     var k = kind(a);
-    if (!k || typeof window.wcs_do !== 'function' || !window.history || !history.replaceState) return;
-    try {
-      var keep = location.href;
-      var q = location.search ? location.search + '&nt_tap=' + k : '?nt_tap=' + k;
-      history.replaceState(history.state, '', location.pathname + q + location.hash);
-      window.wcs_do();
-      history.replaceState(history.state, '', keep);
-    } catch (err) {}
+    if (!k) return;
+    try { if (window.wcs && typeof wcs.event === 'function') wcs.event('Center', k); } catch (err) {}
   }, true);
 })();
