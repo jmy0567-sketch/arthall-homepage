@@ -926,30 +926,14 @@ footer a{color:var(--on-stage)}
         </ul>
       </div>
 
-      <form class="calc" id="calc" novalidate>
-        <h3>예상 사용료 계산</h3>
-        <p class="help">쓸 시설을 고르면 참고용 금액이 바로 나옵니다. 실제 금액은 계약 때 확정됩니다.</p>
-        <fieldset class="seg">
-          <legend>기본 대관</legend>
-          <label><input type="radio" name="base" value="700000" id="c-base4" checked><span>4시간 · 700,000</span></label>
-          <label><input type="radio" name="base" value="600000" id="c-base2"><span>2시간 이내 · 600,000</span></label>
-        </fieldset>
-        <div class="crow"><label for="c-light">종합조명 사용 시간</label><span class="step"><input id="c-light" type="number" min="0" max="12" value="0" inputmode="numeric"><i>시간</i></span></div>
-        <div class="crow"><label for="c-wl">무선마이크 추가</label><span class="step"><input id="c-wl" type="number" min="0" max="3" value="0" inputmode="numeric"><i>대</i></span></div>
-        <div class="crow"><label for="c-wd">유선마이크 추가</label><span class="step"><input id="c-wd" type="number" min="0" max="5" value="0" inputmode="numeric"><i>대</i></span></div>
-        <div class="crow"><label for="c-mon">모니터 스피커</label><span class="step"><input id="c-mon" type="number" min="0" max="4" value="0" inputmode="numeric"><i>대</i></span></div>
-        <div class="crow"><label for="c-air">냉난방 사용 시간</label><span class="step"><input id="c-air" type="number" min="0" max="12" value="0" inputmode="numeric"><i>시간</i></span></div>
-        <div class="checks">
-          <label><input type="checkbox" id="c-led" value="100000"><span>LED 전광판</span></label>
-          <label><input type="checkbox" id="c-piano" value="50000"><span>그랜드 피아노</span></label>
-          <label><input type="checkbox" id="c-rec" value="100000"><span>기본 녹화</span></label>
-        </div>
-        <dl class="total num" aria-live="polite">
-          <div><dt>합계 (부가세 별도)</dt><dd id="c-sum">700,000원</dd></div>
-          <div class="vat"><dt>부가세 10% 포함</dt><dd id="c-vat">770,000원</dd></div>
-        </dl>
-        <p class="help">정규 시간을 넘기는 추가 시간 요금은 포함하지 않았습니다. 문의 1533-8771</p>
-      </form>
+      <div class="calc" id="consult">
+        <h3>사용료는 상담에서 정해 드립니다</h3>
+        <p class="help">날짜·인원·쓰실 장비를 말씀해 주시면 위 사용료 기준으로 총액을 알려 드리고 계약서를 작성합니다. 구성이 바뀌면 바뀐 금액을 먼저 말씀드립니다.</p>
+        <p><a class="btn" href="tel:15338771" data-track="tel">☎ 1533-8771 상담 요청</a></p>
+        <p><a class="btn btn-line-dark" href="https://pf.kakao.com/_vaDxeX/chat" target="_blank" rel="noopener">카카오톡으로 상담 요청</a></p>
+        <p><a class="btn btn-line-dark" href="rental.html#planner">밤·주말엔 상담 요청 남기기</a></p>
+        <p class="help">전화 상담 평일 오전 10시~오후 5시</p>
+      </div>
     </div>
   </div>
 </section>
@@ -1025,23 +1009,6 @@ footer a{color:var(--on-stage)}
       });
     });
   });
-
-  // 대관료 계산 (사용료 기준표 금액, 부가세 별도)
-  var calc=document.getElementById('calc');
-  if(calc){
-    var won=function(n){return n.toLocaleString('ko-KR')+'원';};
-    var num=function(id){var el=document.getElementById(id),v=Math.floor(+el.value||0),mx=+el.max;v=Math.max(0,Math.min(v,mx));return v;};
-    var recalc=function(){
-      var s=+calc.querySelector('input[name=base]:checked').value;
-      s+=num('c-light')*30000+num('c-wl')*10000+num('c-wd')*10000+num('c-mon')*10000+num('c-air')*30000;
-      ['c-led','c-piano','c-rec'].forEach(function(id){var c=document.getElementById(id);if(c.checked)s+=+c.value;});
-      document.getElementById('c-sum').textContent=won(s);
-      document.getElementById('c-vat').textContent=won(Math.round(s*1.1));
-    };
-    calc.addEventListener('input',recalc);calc.addEventListener('change',recalc);
-    calc.addEventListener('submit',function(e){e.preventDefault();});
-    recalc();
-  }
 
   // 사진 크게 보기
   var lb=document.getElementById('lb'),lbImg=document.getElementById('lb-img'),lbCap=document.getElementById('lb-cap'),last=null;
